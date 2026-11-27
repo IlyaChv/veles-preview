@@ -597,3 +597,10 @@ footer{padding-top:var(--sec)}
   .ft-acc[open] summary:after{transform:translateY(3px) rotate(225deg)}
   .ft-acc ul{padding-bottom:12px}
 }
+
+/* home: one link per destination; text links under reviews; scheme starts right under the header when pinned */
+.rv-foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;margin-top:20px}
+.rv-foot .rv-ya{margin:0}
+@media(min-width:701px){.m-only{display:none}}
+.h-mode .sch-pin{justify-content:flex-start;padding-top:124px}
+#stock.flush-b{padding-bottom:0}
