@@ -44,6 +44,13 @@ document.addEventListener('DOMContentLoaded', function () {
   $$('#panel a').forEach(function (a) { a.addEventListener('click', function () { tp(false); }); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) tp(false); });
 
+  /* footer link lists: open columns on wide screens, two collapsed lists on phones (the footer is below the first screen, so closing them shifts nothing on screen) */
+  var ftMq = matchMedia('(max-width:699px)');
+  $$('.ft-acc').forEach(function (d) {
+    if (ftMq.matches) d.open = false;
+    d.addEventListener('toggle', function () { if (!ftMq.matches && !d.open) d.open = true; });
+  });
+
   /* lead dialog: title, subtitle and context come from the trigger */
   var dlg = $('#lead');
   var DEF_SUB = 'Пришлём расчёт с пошлиной, утильсбором и доставкой до вашего города.';
@@ -237,16 +244,14 @@ document.addEventListener('DOMContentLoaded', function () {
       } else if (n.nodeType === 1 && n.tagName !== 'BR') split(n);
     });
   }
-  $$('[data-split]').forEach(function (el) {
-    split(el); var words = $$('.wi', el);
-    var cfg = { yPercent: 115, duration: 1, ease: 'power4.out', stagger: .07 };
-    if (el.classList.contains('h1')) { gsap.from(words, Object.assign({ delay: .15 }, cfg)); }
-    else { gsap.from(words, Object.assign({ scrollTrigger: { trigger: el, start: 'top 88%', once: true } }, cfg)); }
+  /* one entrance: the hero H1 word by word (part of «Кино»), the car a short fade; cards only fade in. One curve (power3.out). */
+  $$('.h1[data-split]').forEach(function (el) {
+    split(el);
+    gsap.from($$('.wi', el), { yPercent: 115, duration: 1, ease: 'power3.out', stagger: .07, delay: .15 });
   });
-  $$('.rv').forEach(function (el) { gsap.from(el, { y: 50, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } }); });
+  $$('.rv').forEach(function (el) { gsap.from(el, { opacity: 0, duration: .4, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } }); });
   if ($('.hero')) {
-    gsap.from('.hero-car-wrap', { x: '18vw', opacity: 0, duration: 1.6, ease: 'power3.out' });
-    gsap.from('.hero-top,.hero-sub,.hero-cta', { y: 30, opacity: 0, duration: 1, delay: .5, stagger: .12, ease: 'power3.out' });
+    gsap.from('.hero-car-wrap', { x: 12, opacity: 0, duration: .45, ease: 'power3.out' });
     var H = function () { return Math.min(innerHeight, 940); };
     /* the pin is half as long as in v1 and the text with its buttons stays on screen for the whole pin */
     /* same breakpoint as the two-column hero in site.css; the car grows from its bottom-left corner, away from the text */

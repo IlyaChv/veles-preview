@@ -32,19 +32,17 @@
     if (list.length > 1) { h += '<span class="dots" aria-hidden="true">'; list.forEach(function (u, i) { h += '<i' + (i ? '' : ' class="on"') + '></i>'; }); h += '</span>'; }
     return h;
   }
+  // card tags: one quiet line through «·» instead of pills; «Лучшая цена» is a sales claim, not a property of the car
   function tags(list) {
-    if (!list.length) return '';
-    var h = '<div class="tags">';
-    list.slice(0, list.length > 3 ? 2 : 3).forEach(function (t) { h += '<span class="tag">' + esc(t) + '</span>'; });
-    if (list.length > 3) h += '<span class="tag">+' + (list.length - 2) + '</span>';
-    return h + '</div>';
+    list = list.filter(function (t) { return t !== 'Лучшая цена'; });
+    return list.length ? '<p class="tags">' + list.map(esc).join(SEP) + '</p>' : '';
   }
   function carCard(c, o) {
     o = o || {};
     var flags = '';
     if (c.sold) flags += '<span class="flag k">Продано</span>';
     else if (c.loc === 'rf') flags += '<span class="flag">В наличии в РФ</span>';
-    if (!c.sold && c.badges[0]) flags += '<span class="flag w">' + esc(c.badges[0]) + '</span>';
+    // one flag on the photo, only when it changes the decision (sold / already in Russia); catalogue badges are not shown on the card
     return '<a class="car' + (c.sold ? ' is-sold' : '') + '" href="' + o.root + 'car_page/?id=' + c.id + '">' +
       '<div class="car-img" data-n="' + c.photos.length + '">' + photos(c.photos, c.title + ', ' + c.year + ' год', o.eager) +
       (flags ? '<span class="flags">' + flags + '</span>' : '') +
@@ -58,14 +56,13 @@
   function newCarCard(c, o) {
     o = o || {};
     var flags = '<span class="flag">Новый</span>';
-    if (c.badges[0]) flags += '<span class="flag w">' + esc(c.badges[0]) + '</span>';
-    var hp = c.hp ? '<span class="tag">' + c.hp + NB + 'л.с.' + (c.hp <= 160 ? ' · до 160' : ' · свыше 160') + '</span>' : '';
+    var hp = c.hp ? c.hp + NB + 'л.с.' + SEP + (c.hp <= 160 ? 'до 160' : 'свыше 160') : '';
     return '<a class="car" href="' + o.root + 'new_car_page/?id=' + c.id + '">' +
       '<div class="car-img" data-n="' + c.photos.length + '">' + photos(c.photos, c.title + ', ' + c.year + ' год', o.eager) + '<span class="flags">' + flags + '</span></div>' +
       '<div class="car-b"><h3>' + esc(c.title) + '</h3>' +
       '<p class="m">' + [c.year, liters(c.engine), c.fuel.toLowerCase()].join(SEP) + '</p>' + (c.drive ? '<p class="m">' + c.drive + NB + 'привод</p>' : '') +
       (c.trim ? '<p class="m">' + esc(c.trim) + '</p>' : '') +
-      (hp ? '<div class="tags">' + hp + '</div>' : '') +
+      (hp ? '<p class="tags">' + hp + '</p>' : '') +
       '<p class="p">' + rub(c.price) + '</p><p class="cr">В кредит от ' + rub(c.credit) + '/мес</p></div></a>';
   }
   function clientCard(c) {
@@ -130,7 +127,7 @@
     var tgHref = o.tg + '?text=' + encodeURIComponent(msg);
     var eng = liters(c.engine) + (hp ? ' · ' + hp + NB + 'л.с.' : '');
     var km = isNew ? '0' + NB + 'км' : num(c.km) + NB + 'км';
-    var tg = isNew ? ['Новый автомобиль', 'Китай · левый руль'] : [sold ? 'Продано' : c.loc === 'rf' ? 'В наличии в России' : 'В наличии · стоянка в Японии'].concat(c.tags);
+    var tg = isNew ? ['Новый автомобиль', 'Китай · левый руль'] : [sold ? 'Продано' : c.loc === 'rf' ? 'В наличии в России' : 'В наличии · стоянка в Японии'].concat(c.tags.filter(function (t) { return t !== 'Лучшая цена'; }));
     var meta = isNew ? [c.year, esc(c.trim), liters(c.engine), c.drive ? c.drive.toLowerCase() + NB + 'привод' : '', 'пробег ' + km]
       : [c.year, km, c.grade ? 'оценка ' + esc(c.grade) : '', liters(c.engine), d.trans, c.drive ? c.drive.toLowerCase() + NB + 'привод' : ''];
     var hpNote = hp ? '<p class="hp-note"><b>' + hp + NB + 'л.с.</b><span>' + (hp <= 160 ? 'До 160 л.с.: при ввозе для себя действует льготная ставка утильсбора.' : 'Свыше 160 л.с.: льготная ставка утильсбора не действует.' + (isNew ? ' ' + tbd('как утильсбор учтён в цене — уточняется') : '')) + '</span></p>' : '';
@@ -140,7 +137,7 @@
       '<div class="tags">' + tg.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
       '<p class="meta">' + meta.filter(Boolean).join(SEP) + '</p>' +
       '<p class="price">' + rub(c.price) + '</p>' +
-      '<p class="pdate">' + (sold ? 'Автомобиль продан. Такой же привезём под заказ.' : 'Цена во Владивостоке по актуальному курсу.') + '</p>' + hpNote +
+      '<p class="pdate">' + (sold ? 'Автомобиль продан. Такой же привезём под заказ.' : 'Цена во Владивостоке по актуальному курсу') + '</p>' + hpNote +
       '<details class="brk"><summary>Из чего складывается цена</summary>' +
       '<p class="brk-inc">В цену входят автомобиль, доставка до Владивостока, таможенная пошлина, утильсбор, оформление СБКТС и ЭПТС и комиссия компании.</p>' +
       '<table><tbody><tr class="sum"><td>Итого во Владивостоке</td><td>' + rub(c.price) + '</td></tr><tr><td>Доставка в ваш город</td><td>считаем отдельно</td></tr></tbody></table>' +
@@ -148,7 +145,7 @@
       '<div class="acts"><button class="btn b b-red btn-lg" type="button" data-lead="' + calc.lead + '"' + cAttr + ' data-sub="' + calc.sub + '">' + calc.btn + '</button>' +
       (sold ? '' : '<button class="btn b b-line btn-md" type="button" data-lead="Купить в кредит" data-kind="credit"' + cAttr + ' data-sub="Кредитный специалист расскажет об условиях и посчитает платёж." data-btn="Узнать условия">В кредит от ' + rub(c.credit) + '/мес</button>') +
       '<div class="msgs"><a class="btn b b-line sm" href="' + esc(tgHref) + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a><a class="btn b b-line sm" href="' + o.max + '" target="_blank" rel="noopener">' + o.maxIco + 'MAX</a></div></div>' +
-      '<p class="fnote">В Telegram откроется чат с готовым сообщением: ' + (isNew ? 'модель и комплектация уже указаны.' : d.lot ? 'модель и номер лота уже указаны.' : c.bodyCode ? 'модель и номер кузова уже указаны.' : 'модель уже указана.') + (sold ? '' : ' ' + tbd('ставка, срок и полная стоимость кредита — уточняются')) + '</p>' +
+      (sold ? '' : '<p class="fnote">' + tbd('ставка, срок и полная стоимость кредита — уточняются') + '</p>') +
       '</div></aside>';
     var key, specs;
     if (isNew) {
