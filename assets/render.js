@@ -9,7 +9,7 @@
      a dash never starts a line. nbsp(html) touches text between tags plus the data-ctx/-sub/-lead/-btn/-cap attributes
      (they become modal text) and leaves <script> and <style> alone. Used by the build on every page and by site.js on ?id= car pages. */
   function nbText(s) {
-    return s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1' + NB).replace(/ ₽/g, NB + '₽').replace(/(\d) (?=(?:км|л\.с\.|л|млн|тыс|мм|лет)(?![а-яё]))/g, '$1' + NB).replace(/([^\s>]) —/g, '$1' + NB + '—');
+    return s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1' + NB).replace(/ ₽/g, NB + '₽').replace(/(\d) (?=(?:км|л\.с\.|л|млн|тыс|мм|лет)(?![а-яё]))/g, '$1' + NB).replace(/([^\s>]) —/g, '$1' + NB + '—').replace(/ (?=[→↗])/g, NB);
   }
   function nbsp(html) {
     return html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]*>)/).map(function (t, i) {
@@ -55,12 +55,11 @@
   }
   function newCarCard(c, o) {
     o = o || {};
-    var flags = '<span class="flag">Новый</span>';
     var hp = c.hp ? c.hp + NB + 'л.с.' + SEP + (c.hp <= 160 ? 'до 160' : 'свыше 160') : '';
     return '<a class="car" href="' + o.root + 'new_car_page/?id=' + c.id + '">' +
-      '<div class="car-img" data-n="' + c.photos.length + '">' + photos(c.photos, c.title + ', ' + c.year + ' год', o.eager) + '<span class="flags">' + flags + '</span></div>' +
+      '<div class="car-img" data-n="' + c.photos.length + '">' + photos(c.photos, c.title + ', ' + c.year + ' год', o.eager) + '</div>' +
       '<div class="car-b"><h3>' + esc(c.title) + '</h3>' +
-      '<p class="m">' + [c.year, liters(c.engine), c.fuel.toLowerCase()].join(SEP) + '</p>' + (c.drive ? '<p class="m">' + c.drive + NB + 'привод</p>' : '') +
+      '<p class="m">' + [c.year, liters(c.engine), c.fuel.toLowerCase(), c.drive ? c.drive.toLowerCase() + NB + 'привод' : ''].filter(Boolean).join(SEP) + '</p>' +
       (c.trim ? '<p class="m">' + esc(c.trim) + '</p>' : '') +
       (hp ? '<p class="tags">' + hp + '</p>' : '') +
       '<p class="p">' + rub(c.price) + '</p><p class="cr">В кредит от ' + rub(c.credit) + '/мес</p></div></a>';
@@ -70,7 +69,7 @@
     return '<article class="cl"><div class="car-img"><img src="' + esc(c.img) + '" alt="' + esc(t) + '" loading="lazy" width="380" height="285"></div>' +
       '<div class="cl-b"><h3>' + esc(t) + '</h3><p class="for">Для ' + esc(c.who) + ' из <span class="nb">' + esc(c.place).replace(/^г\. /, 'г.' + NB) + '</span></p>' +
       '<small>Итоговая стоимость</small><p class="p">' + rub(c.price) + '</p>' +
-      '<button class="btn b b-ink" type="button" data-lead="Хочу такой же" data-ctx="' + esc(t) + '" data-sub="Посчитаем, сколько такая машина стоит сегодня: по текущим торгам и курсу.">Хочу такой же</button></div></article>';
+      '<button class="btn b b-ink btn-md" type="button" data-lead="Хочу такой же" data-ctx="' + esc(t) + '" data-sub="Посчитаем, сколько такая машина стоит сегодня: по текущим торгам и курсу.">Хочу такой же</button></div></article>';
   }
   function stars(n) { return '<div class="stars" role="img" aria-label="Оценка ' + n + ' из 5">' + '★★★★★'.slice(0, n) + '</div>'; }
   // full review text: pros, cons, comment; labels only when the review has more than one part
@@ -96,7 +95,7 @@
       r.photos.slice(1).forEach(function (p) { ph += '<span hidden data-lb="rv-' + o.i + '" data-full="' + esc(p) + '" data-cap="' + esc(r.author) + '"></span>'; });
     }
     return '<article class="rvc">' + ph + '<div class="rv-body">' + stars(r.rating) +
-      (rvCar(r) ? '<span class="rv-car">' + esc(rvCar(r)) + '</span>' : '') +
+      '<span class="rv-car"' + (rvCar(r) ? '' : ' aria-hidden="true"') + '>' + esc(rvCar(r)) + '</span>' +
       '<p class="rv-text clamp">' + rvText(r) + '</p><button class="rv-more" type="button" aria-expanded="false" hidden>Читать полностью</button>' +
       (r.car && o.find ? '<p class="rv-find"><button class="link back" type="button" data-lead="Найти похожую" data-ctx="' + esc(r.car) + '" data-sub="Подберём такую же модель и посчитаем цену на сегодня.">Найти похожую машину</button></p>' : '') +
       '<div class="rv-foot"><b>' + esc(r.author) + '</b><time datetime="' + r.date + '">' + date(r.date) + '</time></div></div></article>';
@@ -134,7 +133,7 @@
     var calc = sold ? { lead: 'Привезти такой же', sub: 'Подберём такую же машину на аукционе и посчитаем цену на сегодня.', btn: 'Привезти такой же' } : { lead: 'Рассчитать до моего города', sub: 'Назовите город: посчитаем доставку и итоговую сумму.', btn: 'Рассчитать до моего города' };
     var cAttr = ' data-ctx="' + esc(ctx) + '"';
     var side = '<aside class="cp-side"><div class="pcard">' +
-      '<div class="tags">' + tg.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
+      '<p class="tags">' + tg.map(esc).join(SEP) + '</p>' +
       '<p class="meta">' + meta.filter(Boolean).join(SEP) + '</p>' +
       '<p class="price">' + rub(c.price) + '</p>' +
       '<p class="pdate">' + (sold ? 'Автомобиль продан. Такой же привезём под заказ.' : 'Цена во Владивостоке по актуальному курсу') + '</p>' + hpNote +
@@ -144,7 +143,7 @@
       '<p class="fnote" style="margin:8px 0 4px">' + tbd('расчёт по каждой строке присылает менеджер') + '</p></details>' +
       '<div class="acts"><button class="btn b b-red btn-lg" type="button" data-lead="' + calc.lead + '"' + cAttr + ' data-sub="' + calc.sub + '">' + calc.btn + '</button>' +
       (sold ? '' : '<button class="btn b b-line btn-md" type="button" data-lead="Купить в кредит" data-kind="credit"' + cAttr + ' data-sub="Кредитный специалист расскажет об условиях и посчитает платёж." data-btn="Узнать условия">В кредит от ' + rub(c.credit) + '/мес</button>') +
-      '<div class="msgs"><a class="btn b b-line sm" href="' + esc(tgHref) + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a><a class="btn b b-line sm" href="' + o.max + '" target="_blank" rel="noopener">' + o.maxIco + 'MAX</a></div></div>' +
+      '<div class="msgs"><a class="btn b b-line btn-md" href="' + esc(tgHref) + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a><a class="btn b b-line btn-md" href="' + o.max + '" target="_blank" rel="noopener">' + o.maxIco + 'MAX</a></div></div>' +
       (sold ? '' : '<p class="fnote">' + tbd('ставка, срок и полная стоимость кредита — уточняются') + '</p>') +
       '</div></aside>';
     var key, specs;
@@ -168,9 +167,7 @@
       offers: { '@type': 'Offer', price: c.price, priceCurrency: 'RUB', availability: sold ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock' } };
     if (isNew) ld.itemCondition = 'https://schema.org/NewCondition';
     else { ld.mileageFromOdometer = { '@type': 'QuantitativeValue', value: c.km, unitCode: 'KMT' }; if (c.bodyCode) ld.vehicleIdentificationNumber = c.bodyCode; }
-    var cta = sold ? { h: 'Привезём такую же машину', p: 'Подберём такую же модель на аукционе и посчитаем стоимость до вашего города.', btn: calc.btn, lead: calc.lead, ctx: ctx }
-      : { h: 'Посчитаем эту машину до вашего города', p: 'Назовите город. Пришлём итоговую сумму с доставкой автовозом или по железной дороге.', btn: calc.btn, lead: calc.lead, ctx: ctx };
-    return { name: name, brand: brand, ctx: ctx, tgHref: tgHref, main: main, lead: lead, title: title, ld: ld, cta: cta,
+    return { name: name, brand: brand, ctx: ctx, tgHref: tgHref, main: main, lead: lead, title: title, ld: ld,
       mbar: { label: sold ? 'Привезти такой же' : rub(c.price) + ' · Рассчитать', lead: calc.lead, sub: calc.sub, ctx: ctx, tg: tgHref } };
   }
   // «Похожие»: same body type or price within ±30 %, no sold cars, one per model, closest price first; topped up and renamed when fewer than four
@@ -190,12 +187,15 @@
   // reviews for a stock car page: same brand first (with photos first), then reviews about cars from Japan
   var RV_FILL = ['p16266576', 'p16015919', 'p16150479', 'p16119689'];
   function pickReviews(all, brand, n) {
-    var out = [], has = {};
-    function add(r) { if (out.length < n && !has[r._i]) { has[r._i] = 1; out.push(r); } }
-    all.forEach(function (r) { if (r.brand === brand && r.photos.length) add(r); });
-    all.forEach(function (r) { if (r.brand === brand) add(r); });
-    RV_FILL.forEach(function (u) { all.forEach(function (r) { if (r.id === u) add(r); }); });
-    return out;
+    function build(withPhoto) {
+      var out = [], has = {};
+      function add(r) { if (out.length < n && !has[r._i] && !!r.photos.length === withPhoto) { has[r._i] = 1; out.push(r); } }
+      all.forEach(function (r) { if (r.brand === brand) add(r); });
+      RV_FILL.forEach(function (u) { all.forEach(function (r) { if (r.id === u) add(r); }); });
+      return out;
+    }
+    var out = build(true);
+    return out.length < n ? build(false) : out;
   }
   return { esc: esc, num: num, rub: rub, liters: liters, date: date, plural: plural, carCard: carCard, newCarCard: newCarCard, clientCard: clientCard, reviewSlide: reviewSlide, reviewCard: reviewCard, carView: carView, similar: similar, tileAsk: tileAsk, pickReviews: pickReviews, nbsp: nbsp, NB: NB };
 });

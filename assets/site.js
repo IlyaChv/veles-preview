@@ -24,8 +24,6 @@ document.addEventListener('DOMContentLoaded', function () {
     var mb = $('#mbar [data-lead]');
     if (mb) { mb.textContent = v.mbar.label; mb.setAttribute('data-lead', v.mbar.lead); mb.setAttribute('data-sub', v.mbar.sub); mb.setAttribute('data-ctx', v.ctx); }
     var mtg = $('#mbar a[href*="t.me"]'); if (mtg) mtg.href = v.tgHref;
-    var cb = $('.cta-band [data-lead]');
-    if (cb) { $('#cta-t').textContent = v.cta.h; $('.cta-band #cta-t + p').innerHTML = VR.nbsp(v.cta.p); cb.textContent = v.cta.btn; cb.setAttribute('data-lead', v.cta.lead); cb.setAttribute('data-ctx', v.ctx); }
     var sim = VR.similar(list, c, isNew);
     $('#sim-t').textContent = sim.title;
     $('#sim-list').innerHTML = VR.nbsp(sim.list.map(function (x) { return (isNew ? VR.newCarCard : VR.carCard)(x, { root: ROOT }); }).join('') + VR.tileAsk(c, isNew));
@@ -188,7 +186,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var cars = data('d-cars');
   if (cars && $('#list-cars')) listApp({
     box: '#list-cars', items: cars, page: 12, card: function (c) { return VR.carCard(c, { root: ROOT }); },
-    count: function (n) { return n ? 'Найдено ' + n + ' ' + VR.plural(n, 'автомобиль', 'автомобиля', 'автомобилей') : 'Ничего не найдено'; },
+    count: shownTxt(['автомобиль', 'автомобиля', 'автомобилей'], ['автомобиля', 'автомобилей']),
     match: function (c, s) {
       return (s.sold || !c.sold) && (!s.brand || c.title.split(' ')[0] === s.brand) && (!s.body || c.body === s.body) && (!s.fuel || c.fuel === s.fuel) && (!s.drive || c.drive === s.drive) &&
         (!s.loc || c.loc === s.loc) && (!s.price || c.price <= +s.price) && (!s.year || c.year >= +s.year) && (!s.km || c.km <= +s.km);
@@ -199,7 +197,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var ncars = data('d-newcars');
   if (ncars && $('#list-new')) listApp({
     box: '#list-new', items: ncars, page: 12, card: function (c) { return VR.newCarCard(c, { root: ROOT }); },
-    count: function (n) { return n ? 'Найдено ' + n + ' ' + VR.plural(n, 'автомобиль', 'автомобиля', 'автомобилей') : 'Ничего не найдено'; },
+    count: shownTxt(['автомобиль', 'автомобиля', 'автомобилей'], ['автомобиля', 'автомобилей']),
     match: function (c, s) { return (!s.brand || c.title.split(' ')[0] === s.brand) && (!s.price || c.price <= +s.price) && (!s.hp || (c.hp && (s.hp === 'lo' ? c.hp <= 160 : c.hp > 160))) && (!s.year || c.year >= +s.year); },
     sorts: { cheap: byNum('price', 1), dear: byNum('price', -1), year: byNum('year', -1), fresh: byNum('id', -1) },
     tail: '<div class="tile-ask"><h3>Нужна другая модель или комплектация?</h3><p>Соберём автомобиль под заказ: цвет, салон, опции.</p><button class="btn b b-red btn-md" type="button" data-lead="Новый авто под заказ">Собрать под заказ</button></div>'
