@@ -76,7 +76,7 @@ body{font-variant-numeric:tabular-nums}
 .hero-top .eyebrow{margin-bottom:0}
 .h1{max-width:14ch}
 .hero-sub{max-width:40ch}
-@media(max-width:700px){.hero-inner{padding-top:100px}.hero-sub{max-width:none}.hero-stats .wrap{gap:10px}}
+@media(max-width:700px){.hero-inner{padding-top:100px}.hero-sub{max-width:none}.hero-stats .wrap{grid-template-columns:1fr 1fr;gap:14px 16px}.hero-stats .stat b{font-size:24px}}
 @media(max-width:999px) and (min-width:701px){.hero-inner{padding-top:120px}.hero-car-wrap{width:min(88vw,760px)}}
 /* brand logo as an outline watermark (was the «VELES» outline letters) */
 .hero-word{font-size:0;line-height:0;-webkit-text-stroke:0;width:104vw}
