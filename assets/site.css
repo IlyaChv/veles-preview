@@ -70,29 +70,26 @@ body{font-variant-numeric:tabular-nums}
 .ya:hover{text-decoration-color:currentColor}
 .light .ya,.mist .ya{color:var(--ink72);text-decoration-color:var(--ink14)}
 .light .ya:hover,.mist .ya:hover{text-decoration-color:currentColor}
+span.ya{text-decoration:none}
 .rv-ya{margin-top:24px}
 /* home hero v2 */
 .hero-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:22px}
 .hero-top .eyebrow{margin-bottom:0}
 .h1{max-width:14ch}
-.hero-sub{max-width:40ch}
-@media(max-width:700px){.hero-inner{padding-top:100px}.hero-sub{max-width:none}.hero-stats .wrap{grid-template-columns:1fr 1fr;gap:14px 16px}.hero-stats .stat b{font-size:24px}}
+@media(max-width:700px){.hero-inner{padding-top:100px}.hero-stats .wrap{grid-template-columns:1fr 1fr;gap:14px 16px}.hero-stats .stat b{font-size:24px}}
 @media(max-width:999px) and (min-width:701px){.hero-inner{padding-top:120px}.hero-car-wrap{width:min(88vw,760px)}}
 /* brand logo as an outline watermark (was the «VELES» outline letters) */
 .hero-word{font-size:0;line-height:0;-webkit-text-stroke:0;width:104vw}
 .hero-word svg{display:block;width:100%;height:auto}
 .hero-word path{fill:none;stroke:rgba(255,255,255,.09);stroke-width:1.5px;vector-effect:non-scaling-stroke}
-/* desktop: text column on the left, the car in its own area on the right. The car scales from its bottom-left
-   corner during the pin, so it grows to the right and up and never reaches the text column. */
+/* desktop: text column on the left, the car in its own area on the right */
 @media(min-width:1000px){
   .hero{--col:calc(min(100vw - 2 * clamp(20px,4vw,48px), 1264px) * .45);height:clamp(720px,100svh,1600px);display:flex;flex-direction:column;justify-content:center;padding:108px 0 100px}
   .hero-inner-w{width:100%}
   .hero-inner{max-width:var(--col);padding-top:0}
   .h1{font-size:clamp(40px,4.6vw,72px);max-width:none}
-  .hero-sub{max-width:40ch}
-  /* the car is 87.5 % of its area and scales to 1.14 at the end of the pin, so it stays on screen too */
   .hero-car-wrap{left:calc(var(--edge) + var(--col) + 28px);right:calc(var(--edge) * .5);top:108px;bottom:100px;width:auto;display:flex;align-items:center}
-  .hero-car{width:100%;max-width:1300px;transform-origin:0 100%}
+  .hero-car{width:100%;max-width:1300px}
   .hero-word{left:-2vw;bottom:104px;width:100vw}
 }
 /* directions */
@@ -189,6 +186,7 @@ textarea.inp{height:auto;min-height:130px;padding:12px 14px;resize:vertical}
 }
 .fwrap.rvw .fbar{background:none;padding:0;border-radius:0;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;order:0}
 @media(max-width:760px){.fwrap.rvw .fbar{display:flex;grid-column:1/-1}.fwrap.rvw .sortbox{grid-column:1/-1}}
+.rv-rates{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:20px}
 .more-wrap{display:flex;justify-content:center;margin-top:32px}
 .noitems{border:2px dashed var(--ink14);border-radius:24px;padding:40px 24px;text-align:center;display:grid;gap:14px;justify-items:center}
 .noitems h3{font-size:24px;text-transform:none}
@@ -196,7 +194,7 @@ textarea.inp{height:auto;min-height:130px;padding:12px 14px;resize:vertical}
 .rv-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:15px}
 .src{min-height:32px;display:inline-flex;align-items:center;padding:4px 12px}
 .rv-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));align-items:stretch}
-.rvc{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--ink14)}
+.rvc{position:relative;background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--ink14)}
 .rvc .rv-ph{height:220px;cursor:zoom-in;border:0;padding:0;background:var(--mist);width:100%}
 .rvc .rv-ph img{height:220px}
 .rvc .rv-text{color:var(--ink)}
@@ -204,6 +202,9 @@ textarea.inp{height:auto;min-height:130px;padding:12px 14px;resize:vertical}
 .rvc .rv-foot b{color:var(--ink)}
 .rvc .rv-car{color:var(--ink);margin-top:8px;font-family:"Golos";font-weight:700}
 .rvc .rv-more{color:var(--ink)}
+.rvc .rv-link{color:var(--ink72);text-decoration-color:var(--ink14)}
+.rvc .rv-link:hover{color:var(--ink);text-decoration-color:currentColor}
+.rvc .mk-vlru{background:var(--ink);color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.92),0 2px 8px rgba(0,0,0,.35)}
 .rvc .src{border-color:var(--ink14);color:var(--ink72)}
 .rvc .src:hover{background:var(--ink);color:#fff}
 .rv-find{margin-top:14px;font-size:15px}
@@ -506,7 +507,7 @@ dialog .field input.input{height:50px}
   .fbar{grid-template-columns:1fr}
   .chip{padding:8px 14px}
 }
-@media(max-width:760px){.ya,.dir-more a,.panel .gv{display:inline-flex;align-items:center;min-height:44px}.rv-more{min-height:44px;padding-top:0}}
+@media(max-width:760px){.ya,.dir-more a,.panel .gv{display:inline-flex;align-items:center;min-height:44px}.rv-more{min-height:44px;padding-top:0}.rv-link{min-height:44px;padding-top:6px}}
 @media(max-width:760px){footer ul a{min-height:44px}.crumbs a{min-height:44px}.crumbs{gap:0 10px;margin-bottom:10px}.crumbs li{display:inline-flex;align-items:center;min-height:44px}.ft-ph{min-height:44px;display:flex;align-items:center}}
 @media(max-width:760px){.legal a{display:inline-flex;align-items:center;min-height:44px}}
 @media(hover:none){.car .dots{display:none}}
@@ -538,6 +539,7 @@ dialog .field input.input{height:50px}
 footer{padding-top:var(--sec)}
 .ft-form{margin-bottom:var(--sec)}
 .sch-pin{padding:var(--sec) 0}
+@media(max-width:699px){.sch-pin{padding-top:28px}}
 @media(min-width:1400px){.hero-cta{flex-wrap:nowrap}.hero-cta .btn-lg{padding-left:clamp(18px,1.6vw,30px);padding-right:clamp(18px,1.6vw,30px)}}
 
 /* fix brief 3 (2026-11-27): shorter home, quieter type and colour */
@@ -592,3 +594,28 @@ footer{padding-top:var(--sec)}
 .rv-tail .rv-ya{margin:0}
 @media(min-width:701px){.m-only{display:none}}
 #stock.flush-b{padding-bottom:0}
+/* popups: corner car card (not a modal) and the giveaway dialog */
+.corner{position:fixed;right:20px;bottom:20px;z-index:40;width:280px;animation:cn-in .3s var(--ease)}
+.corner[hidden]{display:none}
+.corner .car{width:100%;background:#2b2b2b;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.corner .car-b{padding:14px 16px 16px}
+.corner .car-b small{font-size:13px;font-weight:500;color:var(--dim);margin-bottom:4px}
+.corner .car-b h3{font-size:18px}
+.corner .car-b .p{font-size:22px;padding-top:10px}
+.corner .x{top:8px;right:8px;background:rgba(33,33,33,.78);border-color:rgba(255,255,255,.4)}
+.gv-l{list-style:none;margin:0 0 22px;padding:0}
+.gv-l li{padding:10px 0;border-top:1px solid var(--line);font-size:17px;font-weight:500}
+#gv .x{border-color:rgba(255,255,255,.55);font-size:26px}
+@keyframes cn-in{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:760px){.corner{right:12px;bottom:calc(77px + env(safe-area-inset-bottom));width:min(360px,calc(100vw - 24px))}}
+@media(max-width:760px){
+  .corner .car{flex-direction:row;min-height:100px}
+  .corner .car-img{flex:0 0 112px;aspect-ratio:auto}
+  .corner .car-b{padding:10px 12px;justify-content:center;min-width:0}
+  .corner .car-b small,.corner .car-b .m{display:none}
+  .corner .car-b h3{padding-right:34px;font-size:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .corner .car-b .p{font-size:18px;padding-top:6px;margin-top:0}
+  .corner .car-b .cr{font-size:13px;margin-top:2px}
+  .corner .x{top:0;right:0}
+}
+@media(prefers-reduced-motion:reduce){.corner{animation:none}}

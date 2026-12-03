@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var ctx = b.getAttribute('data-ctx'), box = $('#lead-ctx');
     box.hidden = !ctx; if (ctx) { $('b', box).textContent = ctx; $('#lead-ctx-in').value = ctx; } else $('#lead-ctx-in').value = '';
     var kind = b.getAttribute('data-kind') || '';
-    $('#lead-credit').hidden = kind !== 'credit';
+    $('#lead-credit').hidden = $('#lead-cond').hidden = kind !== 'credit';
     $('#lead-wish').hidden = !!ctx || kind === 'credit' || kind === 'call';
     $('#lead-btn').textContent = b.getAttribute('data-btn') || (kind === 'call' ? 'Жду звонка' : 'Получить расчёт');
     var f = $('form', dlg); f.hidden = false; $('.ok', dlg).classList.remove('show');
@@ -144,6 +144,50 @@ document.addEventListener('DOMContentLoaded', function () {
     th.forEach(function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-i'); mi.src = b.getAttribute('data-src'); main.setAttribute('data-lb-start', i); th.forEach(function (x) { x.classList.toggle('on', x === b); }); if (cnt) cnt.textContent = (i + 1) + ' / ' + cnt.getAttribute('data-total'); }); });
   });
 
+  /* popups: a corner car card and the giveaway modal. Their data is fetched when the timer fires. ?demo shows both at once, ignores storage and does not write to it. */
+  (function () {
+    var CARD_DELAY = 45000, GV_DELAY = 90000, SKIN = document.body.getAttribute('data-skin') || 'kino', KEY_CARD = 'vl-corner-closed-' + SKIN, KEY_GV = 'vl-gv-shown-' + SKIN;
+    var mode = document.body.getAttribute('data-popups'), card = $('#corner'), gv = $('#gv');
+    if (mode === 'off' || !card || !gv) return;
+    var demo = /[?&]demo(?:[=&]|$)/.test(location.search), loaded;
+    var load = function () { return loaded || (loaded = fetch(document.body.getAttribute('data-popups-json') || ROOT + 'assets/popups.json').then(function (r) { return r.json(); })); };
+    var busy = function () { return !!$('dialog[open]') || panel.classList.contains('open'); };
+    function showCard() {
+      if (!demo && sessionStorage.getItem(KEY_CARD)) return;
+      load().then(function (d) {
+        if (busy()) return;
+        var cp = $('#cp-main'), cur = cp && cp.getAttribute('data-kind') !== 'new' ? +(new URLSearchParams(location.search).get('id') || cp.getAttribute('data-id')) : 0;
+        var list = d.cars.filter(function (c) { return c.id !== cur; }), tries = 0;
+        /* the card shows only a car whose photo loads: up to 3 draws, then no card */
+        (function next() {
+          if (!list.length || tries++ >= 3) return;
+          var c = list.splice(Math.floor(Math.random() * list.length), 1)[0], im = new Image();
+          im.onerror = next;
+          im.onload = function () {
+            card.innerHTML = VR.nbsp('<a class="car" href="' + ROOT + 'car_page/?id=' + c.id + '"><div class="car-img"><img src="' + VR.esc(c.photo) + '" alt="' + VR.esc(c.title + ', ' + c.year + ' год') + '" width="340" height="210"></div>' +
+              '<div class="car-b"><small>' + (c.sale || 'Авто в наличии') + '</small><h3>' + VR.esc(c.title) + ', ' + c.year + '</h3><p class="m">' + [VR.liters(c.engine), c.fuel.toLowerCase(), VR.num(c.km) + VR.NB + 'км'].join(VR.NB + '· ') + '</p>' +
+              '<p class="p">' + VR.rub(c.price) + (c.old ? ' <s class="was">' + VR.rub(c.old) + '</s>' : '') + '</p><p class="cr">В кредит от ' + VR.rub(c.credit) + '/мес</p></div></a><button class="x" type="button" aria-label="Закрыть">×</button>');
+            card.hidden = false;
+            $('.x', card).addEventListener('click', function () { card.hidden = true; if (!demo) sessionStorage.setItem(KEY_CARD, '1'); });
+          };
+          im.src = c.photo;
+        })();
+      });
+    }
+    function showGv() {
+      if (mode === 'card' || (!demo && sessionStorage.getItem(KEY_GV))) return;
+      load().then(function (d) {
+        if (busy()) return;
+        var g = d.gv;
+        $('#gv-body').innerHTML = VR.nbsp('<h3 id="gv-t">' + g.title + '</h3><ul class="gv-l">' + g.lines.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul><div class="row"><a class="btn b b-red btn-md" href="' + ROOT + g.href + '">' + g.btn + '</a></div>');
+        if (!demo) sessionStorage.setItem(KEY_GV, '1');
+        gv.showModal();
+      });
+    }
+    setTimeout(showCard, demo ? 0 : CARD_DELAY);
+    setTimeout(showGv, demo ? 0 : GV_DELAY);
+  })();
+
   /* list pages: filters, sorting, «показать ещё» on the embedded prototype data */
   function listApp(o) {
     var box = $(o.box); if (!box) return;
@@ -216,17 +260,21 @@ document.addEventListener('DOMContentLoaded', function () {
     listApp({
       box: '#list-rv', items: rvs, page: 9, card: function (r) { return VR.reviewCard(r, { i: r._i, find: true }); },
       count: shownTxt(['отзыв', 'отзыва', 'отзывов'], ['отзыва', 'отзывов']),
-      match: function (r, s) { return (!s.brand || r.brand === s.brand) && (!s.photo || r.photos.length > 0); },
-      sorts: { best: null, fresh: function (a, b) { return a.date < b.date ? 1 : -1; } }
+      match: function (r, s) { return (!s.platform || r.source === s.platform) && (!s.brand || r.brand === s.brand) && (!s.photo || r.photos.length > 0); },
+      sorts: { best: null, fresh: function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; } }
     });
     var drawGal = function () {
-      var b = $('[data-f=brand]').value; gal.hidden = !withPh.checked; if (gal.hidden) { gal.innerHTML = ''; return; }
-      gal.innerHTML = rvs.filter(function (r) { return !b || r.brand === b; }).map(function (r) { return r.photos.map(function (p) { return '<button type="button" data-lb="rv-gal" data-full="' + VR.esc(p) + '" data-cap="' + VR.esc(r.author + (r.car ? ' · ' + r.car : '')) + '" aria-label="Открыть фото"><img src="' + VR.esc(p) + '" alt="Фото из отзыва, автор ' + VR.esc(r.author) + '" loading="lazy"></button>'; }).join(''); }).join('');
+      var b = $('[data-f=brand]').value, pf = $('[data-f=platform]').value; gal.hidden = !withPh.checked; if (gal.hidden) { gal.innerHTML = ''; return; }
+      gal.innerHTML = rvs.filter(function (r) { return (!b || r.brand === b) && (!pf || r.source === pf); }).map(function (r) { return r.photos.map(function (p) { return '<button type="button" data-lb="rv-gal" data-full="' + VR.esc(p) + '" data-cap="' + VR.esc(r.author + (r.car ? ' · ' + r.car : '')) + '" aria-label="Открыть фото"><img src="' + VR.esc(p) + '" alt="Фото из отзыва, автор ' + VR.esc(r.author) + '" loading="lazy"></button>'; }).join(''); }).join('');
     };
-    $('#fbar').addEventListener('change', drawGal); $('#f-reset').addEventListener('click', function () { setTimeout(drawGal, 0); }); drawGal();
-    /* brand chips drive the hidden select */
-    $$('[data-brand]').forEach(function (c) { c.addEventListener('click', function () { var s = $('[data-f=brand]'); s.value = c.getAttribute('data-brand'); $$('[data-brand]').forEach(function (x) { x.setAttribute('aria-pressed', x === c); }); s.dispatchEvent(new Event('change', { bubbles: true })); }); });
-    $('#f-reset').addEventListener('click', function () { $$('[data-brand]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-brand') === ''); }); });
+    $('#fbar').addEventListener('change', drawGal); $('#fbar').addEventListener('reset', function () { setTimeout(drawGal, 0); }); drawGal();
+    /* platform and brand chips drive the hidden selects; a form reset (the reset buttons) puts them back */
+    ['platform', 'brand'].forEach(function (k) {
+      var chips = $$('[data-' + k + ']'), sel = $('[data-f=' + k + ']');
+      var sync = function () { chips.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-' + k) === sel.value); }); };
+      chips.forEach(function (c) { c.addEventListener('click', function () { sel.value = c.getAttribute('data-' + k); sync(); sel.dispatchEvent(new Event('change', { bubbles: true })); }); });
+      $('#fbar').addEventListener('reset', function () { setTimeout(sync, 0); });
+    });
   }
 
   /* motion */
@@ -242,23 +290,12 @@ document.addEventListener('DOMContentLoaded', function () {
       } else if (n.nodeType === 1 && n.tagName !== 'BR') split(n);
     });
   }
-  /* one entrance: the hero H1 word by word (part of «Кино»), the car a short fade; cards only fade in. One curve (power3.out). */
+  /* one entrance: the hero H1 word by word (part of «Кино»); cards only fade in. One curve (power3.out). */
   $$('.h1[data-split]').forEach(function (el) {
     split(el);
     gsap.from($$('.wi', el), { yPercent: 115, duration: 1, ease: 'power3.out', stagger: .07, delay: .15 });
   });
   $$('.rv').forEach(function (el) { gsap.from(el, { opacity: 0, duration: .4, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } }); });
-  if ($('.hero')) {
-    gsap.from('.hero-car-wrap', { x: 12, opacity: 0, duration: .45, ease: 'power3.out' });
-    var H = function () { return Math.min(innerHeight, 940); };
-    /* the pin is half as long as in v1 and the text with its buttons stays on screen for the whole pin */
-    /* same breakpoint as the two-column hero in site.css; the car grows from its bottom-left corner, away from the text */
-    gsap.matchMedia().add('(min-width:1000px)', function () {
-      gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: function () { return '+=' + H() * .45; }, pin: true, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true } })
-        .to('.hero-car', { scale: 1.06, ease: 'none' }, 0)
-        .to('.hero-word', { xPercent: -10, ease: 'none' }, 0);
-    });
-  }
   var sec = $('#scheme');
   if (sec) gsap.matchMedia().add('(min-width:1024px)', function () {
     var track = $('.sch-track', sec), pin = $('.sch-pin', sec);

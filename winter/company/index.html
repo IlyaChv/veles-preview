@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Standard <head> stack for every Veles concept. Copy verbatim; do not add other CSS/JS frameworks. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- brand fonts used on the first screen: fetched before the CDN styles, so the text does not reflow when they swap in (CLS) -->
+<link rel="preload" href="/veles-preview/ext/itome/css/fonts/Golos-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/veles-preview/ext/itome/css/fonts/Golos-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/veles-preview/ext/itome/css/fonts/Golos-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/veles-preview/ext/itome/css/fonts/MuseoSansCyrl-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/veles-preview/ext/itome/css/fonts/MuseoSansCyrl-500.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Basecoat 1.3.0 precompiled (shadcn look, Tailwind 4.3 inside) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.3.0/dist/basecoat-nova.cdn.min.css">
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.3.0/dist/js/all.min.js" defer></script>
+<!-- Tailwind 4 browser build: compiles any utility class used on the page -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --color-brand: #DE2F39;
+    --color-ink: #212121;
+    --color-body: #6a6a6a;
+    --color-mist: #eeeeee;
+    --font-title: "Golos", system-ui, sans-serif;
+    --font-text: "MuseoSansCyrl", system-ui, sans-serif;
+  }
+</style>
+<!-- Brand layer (fonts + tokens) must load after Basecoat -->
+<link rel="stylesheet" href="../../assets/veles-base.css">
+<!-- Animation + sliders -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+
+<link rel="icon" href="/veles-preview/ext/itome/favicon/favicon.ico">
+<title>О компании Veles Auto — команда и офис во Владивостоке</title>
+<meta name="description" content="Veles Auto возит автомобили из Японии, Кореи и Китая более 10 лет: привезли больше 10 240 машин. Команда по отделам с телефонами, офис на Басаргина, 36 во Владивостоке.">
+<link rel="canonical" href="https://veles-auto-dv.ru/company">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Veles Auto">
+<meta property="og:title" content="О компании Veles Auto — команда и офис во Владивостоке">
+<meta property="og:description" content="Veles Auto возит автомобили из Японии, Кореи и Китая более 10 лет: привезли больше 10 240 машин. Команда по отделам с телефонами, офис на Басаргина, 36 во Владивостоке.">
+<meta property="og:url" content="https://veles-auto-dv.ru/company">
+<meta property="og:locale" content="ru_RU">
+<link rel="stylesheet" href="../../assets/kino.css">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/winter/winter.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoDealer","name":"Veles Auto","url":"https://veles-auto-dv.ru/","telephone":"+7-924-007-80-51","email":"VelesAutoDV@yandex.ru","address":{"@type":"PostalAddress","addressLocality":"Владивосток","streetAddress":"ул. Басаргина, д. 36","addressCountry":"RU"},"openingHours":"Mo-Fr 10:00-19:00","sameAs":["https://vk.com/veles.auto","https://t.me/VelesAutoDV_salecar","https://max.ru/veles_auto","https://www.youtube.com/channel/UChyQ2KL_CKnhDGA10yao7fg"]}</script>
+</head>
+<body data-root="../" data-skin="winter" data-popups-json="../../assets/winter/popups.json" data-inner>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-tg" viewBox="0 0 24 24"><path d="M3.75 11.697L18.028 6.07c.662-.245 1.241.165 1.027 1.19v-.002l-2.43 11.71c-.18.83-.663 1.032-1.338.64l-3.702-2.789-1.786 1.759c-.197.202-.364.372-.747.372l.263-3.852 6.862-6.337c.298-.269-.067-.42-.46-.153l-8.48 5.458L3.582 12.9c-.794-.258-.811-.812.168-1.203z"/></symbol>
+<symbol id="i-vk" viewBox="0 0 24 24"><path d="M12.8932 18C6.05994 18 2.16241 13.4955 2 6H5.42287C5.5353 11.5015 8.05867 13.8318 10.0574 14.3123V6H13.2805V10.7447C15.2543 10.5405 17.3277 8.37838 18.0273 6H21.2503C20.7132 8.93094 18.4646 11.0931 16.8656 11.982C18.4646 12.7027 21.0256 14.5886 22 18H18.4521C17.6901 15.7177 15.7914 13.9519 13.2805 13.7117V18H12.8932Z"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><path d="M17.846 5H6.154C3.86 5 2 6.84 2 9.109v5.782C2 17.161 3.86 19 6.154 19h11.692C20.14 19 22 17.16 22 14.891V9.109C22 6.839 20.14 5 17.846 5zm-2.809 7.281l-5.469 2.58a.22.22 0 0 1-.314-.196v-5.32a.22.22 0 0 1 .319-.194l5.469 2.742a.216.216 0 0 1-.005.39z"/></symbol>
+</svg>
+<header class="hdr" id="hdr">
+  <div class="hdr-top"><div class="wrap">
+    <a class="gv" href="../rozigrish-2026/">Розыгрыш 2 автомобилей и призов на 1 млн ₽</a>
+    <nav class="top-links" aria-label="Дополнительная навигация"><a href="../sale/">Распродажа</a><a href="../reviews/">Отзывы</a><a href="../clients/">Наши клиенты</a><a href="../contacts/">Контакты</a></nav>
+    <a class="ph-top" href="tel:+79240078051">+7 (924) 007-80-51</a>
+    <div class="soc"><a href="https://t.me/VelesAutoDV_salecar" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a><a href="https://max.ru/veles_auto" target="_blank" rel="noopener" aria-label="MAX"><img src="/veles-preview/ext/itome/img/max-messenger-icon.png" alt="" width="20" height="20"></a><a href="https://vk.com/veles.auto" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg aria-hidden="true"><use href="#i-vk"/></svg></a><a href="https://www.youtube.com/channel/UChyQ2KL_CKnhDGA10yao7fg" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-yt"/></svg></a></div>
+  </div></div>
+  <div class="hdr-main"><div class="wrap">
+    <a class="logo" href="../" aria-label="Veles Auto — на главную"><img src="/veles-preview/ext/itome/img/header-logo.svg" alt="Veles Auto" width="126" height="34"></a>
+    <nav class="nav" aria-label="Основная навигация"><a href="../catalog/">Авто в наличии</a><a href="../new-cars/">Новые из Китая</a><a href="https://catalog.veles-auto-dv.ru" target="_blank" rel="noopener">Аукционы<span class="ext" aria-hidden="true">↗</span></a><a href="../work_scheme/">Схема работы</a><a href="../company/" aria-current="page">О компании</a></nav>
+    <a class="ph" href="tel:+79240078051">+7 (924) 007-80-51</a>
+    <div class="hdr-btns"><button class="btn b b-red sm" type="button" data-lead="Рассчитать стоимость авто">Рассчитать авто</button></div>
+    <button class="btn b b-red sm hdr-calc" type="button" data-lead="Рассчитать стоимость авто">Рассчитать</button>
+    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div></div>
+</header>
+<div class="panel" id="panel" role="dialog" aria-label="Меню" aria-modal="true">
+  <div class="panel-head">
+    <a class="logo" href="../"><img src="/veles-preview/ext/itome/img/header-logo.svg" alt="Veles Auto" width="126" height="34"></a>
+    <button class="burger" id="burger-x" type="button" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <a class="gv" href="../rozigrish-2026/">Розыгрыш 2 автомобилей и призов на 1 млн ₽</a>
+  <p class="grp">Каталог и подбор</p>
+  <nav aria-label="Каталог и подбор"><a href="../sale/">Распродажа</a><a href="../catalog/">Авто в наличии</a><a href="../new-cars/">Новые из Китая</a><a href="https://catalog.veles-auto-dv.ru" target="_blank" rel="noopener">Аукционы авто<small>Япония, Корея, Китай ↗</small></a><a href="https://catalog.veles-auto-dv.ru/auktsiony-moto/" target="_blank" rel="noopener">Мото<small>Аукционы Японии ↗</small></a></nav>
+  <p class="grp">О компании</p>
+  <nav aria-label="О компании"><a href="../work_scheme/">Схема работы</a><a href="../reviews/">Отзывы</a><a href="../clients/">Наши клиенты</a><a href="../company/">О компании</a><a href="../contacts/">Контакты</a></nav>
+  <div class="btns">
+    <button class="btn b b-red btn-lg" type="button" data-lead="Рассчитать стоимость авто">Рассчитать авто</button>
+    <a class="btn b b-line btn-lg" href="tel:+79240078051">+7 (924) 007-80-51</a>
+    <a class="btn b b-line btn-lg" href="https://t.me/VelesAutoDV_salecar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a>
+    <a class="btn b b-line btn-lg" href="https://max.ru/veles_auto" target="_blank" rel="noopener"><img class="ic" src="/veles-preview/ext/itome/img/max-messenger-icon.png" alt="" width="18" height="18">MAX</a>
+  </div>
+  <span class="hours">Пн–пт 10:00–19:00 по Владивостоку (МСК+7)</span>
+</div>
+<main>
+<section class="pagehero" aria-labelledby="ph-t"><div class="wrap">
+  <ol class="crumbs" aria-label="Хлебные крошки"><li><a href="../">Главная</a></li><li><span aria-current="page">О компании</span></li></ol>
+  <h1 id="ph-t">Возим автомобили более 10&nbsp;лет</h1>
+  <p class="lead">Офис и стоянка во Владивостоке, клиенты по всей России. За это время привезли больше 10&nbsp;240 машин из Японии, Кореи и Китая.</p>
+  
+</div></section>
+
+<section class="sec-s light" aria-labelledby="ab-t">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2 class="h3" id="ab-t">Поможем купить автомобиль под заказ</h2>
+        <div class="prose mt-m">
+          <p>Подбираем, проверяем и привозим автомобили из Японии, Кореи и Китая. На сайте можно посмотреть машины в наличии, новые авто из Китая и примеры привезённых автомобилей.</p>
+          <p>Вы называете пожелания — дальше работаем мы: подбор, покупка, доставка, таможня, подготовка и отправка в ваш город.</p>
+        </div>
+        <div class="row mt-m"><button class="btn b b-red btn-lg" type="button" data-lead="Заказать обратный звонок" data-kind="call">Заказать обратный звонок</button><a class="btn b b-line btn-lg" href="../reviews/">Отзывы клиентов</a></div>
+      </div>
+      <div class="counters">
+        <div><b>10&nbsp;240+</b><span>машин привезли</span></div>
+        <div><b>10+</b><span>лет возим автомобили</span></div>
+        <div><b>27</b><span>человек в команде</span></div>
+        <div><b>5,0</b><span><a class="ya" href="https://yandex.ru/maps/org/veles_avto/85937108755/reviews/" target="_blank" rel="noopener">Яндекс Карты · 1 062 отзыва&nbsp;↗</a></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec-s mist" aria-labelledby="deal-t">
+  <div class="wrap">
+    <p class="eyebrow">Кто ведёт сделку</p>
+    <h2 class="h3" id="deal-t">С вами работают три специалиста</h2>
+    <div class="cards mt-m">
+      <article class="icard"><div class="num">1</div><h3>Менеджер по подбору</h3><p>Уточняет пожелания, присылает варианты и покупает автомобиль, который вы утвердили.</p></article>
+      <article class="icard"><div class="num">2</div><h3>Логист</h3><p>Сопровождает оплату инвойса, доставку в Россию и таможенное оформление.</p></article>
+      <article class="icard"><div class="num">3</div><h3>Сервис-менеджер</h3><p>Принимает автомобиль во Владивостоке, готовит его и передаёт вам или транспортной компании.</p></article>
+    </div>
+  </div>
+</section>
+<section class="sec-s light" aria-labelledby="team-t">
+  <div class="wrap">
+    <h2 class="h3" id="team-t">Наша команда</h2>
+    <p class="phase">Руководство</p><div class="team"><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/67d/bb9/125/thumb_637_560_640_0_0_crop.jpg" alt="Алексей, руководитель компании" loading="lazy" width="280" height="320"><div><h3>Алексей</h3><p>Руководитель компании</p></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/67d/bd2/4a2/thumb_640_560_640_0_0_crop.jpg" alt="Илья, руководитель компании" loading="lazy" width="280" height="320"><div><h3>Илья</h3><p>Руководитель компании</p></div></article></div><p class="phase">Подбор и покупка</p><div class="team"><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/6af/ffe/759/thumb_42943_560_640_0_0_crop.jpg" alt="Герман, менеджер по подбору и покупке автомобилей" loading="lazy" width="280" height="320"><div><h3>Герман</h3><p>Менеджер по подбору и покупке автомобилей</p><a href="tel:+79240084380">+7 (924) 008-43-80</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/6af/ffe/b81/thumb_42945_560_640_0_0_crop.jpg" alt="Виталий, менеджер по подбору и покупке автомобилей" loading="lazy" width="280" height="320"><div><h3>Виталий</h3><p>Менеджер по подбору и покупке автомобилей</p><a href="tel:+79240086019">+7 (924) 008-60-19</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/6af/fff/591/thumb_42950_560_640_0_0_crop.jpg" alt="Алиса, специалист по подбору и покупке автомобилей" loading="lazy" width="280" height="320"><div><h3>Алиса</h3><p>Специалист по подбору и покупке автомобилей</p><a href="tel:+79240078054">+7 (924) 007-80-54</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/6af/ffe/524/thumb_42942_560_640_0_0_crop.jpg" alt="Глеб, менеджер по подбору и покупке автомобилей" loading="lazy" width="280" height="320"><div><h3>Глеб</h3><p>Менеджер по подбору и покупке автомобилей</p><a href="tel:+79241236831">+7 (924) 123-68-31</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/6af/ffe/341/thumb_42941_560_640_0_0_crop.jpg" alt="Дарья, менеджер по подбору и покупке автомобилей" loading="lazy" width="280" height="320"><div><h3>Дарья</h3><p>Менеджер по подбору и покупке автомобилей</p><a href="tel:+79240082931">+7 (924) 008-29-31</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/67d/bb8/909/thumb_635_560_640_0_0_crop.jpg" alt="Евгений, менеджер по подбору и покупке автомобилей" loading="lazy" width="280" height="320"><div><h3>Евгений</h3><p>Менеджер по подбору и покупке автомобилей</p></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/6af/ffe/a06/thumb_42944_560_640_0_0_crop.jpg" alt="Владислав, менеджер по подбору и покупке автомобилей" loading="lazy" width="280" height="320"><div><h3>Владислав</h3><p>Менеджер по подбору и покупке автомобилей</p><a href="tel:+79240085984">+7 (924) 008-59-84</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/6af/ffd/e9a/thumb_42939_560_640_0_0_crop.jpg" alt="Лев, менеджер по подбору и покупке автомобилей" loading="lazy" width="280" height="320"><div><h3>Лев</h3><p>Менеджер по подбору и покупке автомобилей</p><a href="tel:+79240075459">+7 (924) 007-54-59</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/6af/fb5/3eb/thumb_42924_560_640_0_0_crop.jpg" alt="Виктор, менеджер по подбору и покупке автомобилей" loading="lazy" width="280" height="320"><div><h3>Виктор</h3><p>Менеджер по подбору и покупке автомобилей</p><a href="tel:+79240083256">+7 (924) 008-32-56</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/6af/fff/270/thumb_42949_560_640_0_0_crop.jpg" alt="Андрей, специалист по подбору и покупке автомобилей" loading="lazy" width="280" height="320"><div><h3>Андрей</h3><p>Специалист по подбору и покупке автомобилей</p><a href="tel:+79240090740">+7 (924) 009-07-40</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/6af/ffd/cdd/thumb_42937_560_640_0_0_crop.jpg" alt="Максим, менеджер по подбору и покупке автомобилей" loading="lazy" width="280" height="320"><div><h3>Максим</h3><p>Менеджер по подбору и покупке автомобилей</p><a href="tel:+79240083907">+7 (924) 008-39-07</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/6af/ffe/f23/thumb_42947_560_640_0_0_crop.jpg" alt="Василий, специалист по подбору и покупке автомобилей" loading="lazy" width="280" height="320"><div><h3>Василий</h3><p>Специалист по подбору и покупке автомобилей</p><a href="tel:+79240058958">+7 (924) 005-89-58</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/6af/fff/036/thumb_42948_560_640_0_0_crop.jpg" alt="Василий, специалист по подбору и покупке автомобилей" loading="lazy" width="280" height="320"><div><h3>Василий</h3><p>Специалист по подбору и покупке автомобилей</p><a href="tel:+79241219196">+7 (924) 121-91-96</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/6af/ffd/ff8/thumb_42940_560_640_0_0_crop.jpg" alt="Илья, специалист по подбору и покупке автомобилей" loading="lazy" width="280" height="320"><div><h3>Илья</h3><p>Специалист по подбору и покупке автомобилей</p><a href="tel:+79240017151">+7 (924) 001-71-51</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/6af/ffd/ded/thumb_42938_560_640_0_0_crop.jpg" alt="Максим, специалист по подбору и покупке автомобилей" loading="lazy" width="280" height="320"><div><h3>Максим</h3><p>Специалист по подбору и покупке автомобилей</p><a href="tel:+79240012607">+7 (924) 001-26-07</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/6af/fff/650/thumb_42951_560_640_0_0_crop.jpg" alt="Алексей, специалист по подбору и покупке автомобилей" loading="lazy" width="280" height="320"><div><h3>Алексей</h3><p>Специалист по подбору и покупке автомобилей</p><a href="tel:+79240087143">+7 (924) 008-71-43</a></div></article></div><p class="phase">Логистика</p><div class="team"><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/67d/bb6/b94/thumb_629_560_640_0_0_crop.jpg" alt="Валерия, старший специалист по логистическому сопровождению" loading="lazy" width="280" height="320"><div><h3>Валерия</h3><p>Старший специалист по логистическому сопровождению</p><a href="tel:+79241340664">+7 (924) 134-06-64</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/69f/974/33b/thumb_30076_560_640_0_0_crop.jpg" alt="Полина, специалист по логистическому сопровождению" loading="lazy" width="280" height="320"><div><h3>Полина</h3><p>Специалист по логистическому сопровождению</p><a href="tel:+79240074623">+7 (924) 007-46-23</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/6ac/db1/cf2/thumb_40691_560_640_0_0_crop.jpg" alt="Анастасия, специалист по логистическому сопровождению" loading="lazy" width="280" height="320"><div><h3>Анастасия</h3><p>Специалист по логистическому сопровождению</p><a href="tel:+79241220504">+7 (924) 122-05-04</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/67d/bb7/465/thumb_630_560_640_0_0_crop.jpg" alt="Анна, специалист по логистическому сопровождению" loading="lazy" width="280" height="320"><div><h3>Анна</h3><p>Специалист по логистическому сопровождению</p><a href="tel:+79240156721">+7 (924) 015-67-21</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/6ac/db0/fae/thumb_40689_560_640_0_0_crop.jpg" alt="Анна, специалист по логистическому сопровождению" loading="lazy" width="280" height="320"><div><h3>Анна</h3><p>Специалист по логистическому сопровождению</p><a href="tel:+79241205398">+7 (924) 120-53-98</a></div></article></div><p class="phase">Сервис, кредит и офис</p><div class="team"><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/690/ab6/33a/thumb_12542_560_640_0_0_crop.jpg" alt="Кристина, офис-менеджер" loading="lazy" width="280" height="320"><div><h3>Кристина</h3><p>Офис-менеджер</p><a href="tel:+79242430563">+7 (924) 243-05-63</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/67d/bb5/e71/thumb_627_560_640_0_0_crop.jpg" alt="Дмитрий, специалист по обслуживанию и подготовке авто" loading="lazy" width="280" height="320"><div><h3>Дмитрий</h3><p>Специалист по обслуживанию и подготовке авто</p><a href="tel:+79240078056">+7 (924) 007-80-56</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/69f/2ef/829/thumb_28444_560_640_0_0_crop.jpg" alt="Мария, кредитный специалист" loading="lazy" width="280" height="320"><div><h3>Мария</h3><p>Кредитный специалист</p><a href="tel:+79240083172">+7 (924) 008-31-72</a></div></article><article class="tm"><img src="https://veles-auto-dv.ru/storage/app/uploads/public/6a4/49b/7be/thumb_34828_560_640_0_0_crop.jpg" alt="Екатерина, кредитный специалист" loading="lazy" width="280" height="320"><div><h3>Екатерина</h3><p>Кредитный специалист</p><a href="tel:+79240087632">+7 (924) 008-76-32</a></div></article></div>
+  </div>
+</section>
+<section class="sec-s mist" aria-labelledby="of-t">
+  <div class="wrap">
+    <h2 class="h3" id="of-t">Офис во Владивостоке</h2>
+    <p class="lead">Договор можно заключить дистанционно или в офисе: ул. Басаргина, д.&nbsp;36.</p>
+    <div class="photos3 mt-m"><img src="/veles-preview/ext/itome/img/office_pic_4.webp" alt="Офис Veles Auto" loading="lazy" width="560" height="420"><img src="/veles-preview/ext/itome/img/office_pic_5.webp" alt="Офис Veles Auto во Владивостоке" loading="lazy" width="560" height="420"><img src="/veles-preview/ext/itome/img/office_pic_6.webp" alt="Офис Veles Auto во Владивостоке" loading="lazy" width="560" height="420"></div>
+    <div class="row mt-m"><a class="btn b b-ink btn-lg" href="../contacts/">Контакты и реквизиты</a><a class="btn b b-line btn-lg" href="https://yandex.ru/maps/org/veles_avto/85937108755/" target="_blank" rel="noopener">Открыть на карте ↗</a></div>
+  </div>
+</section>
+</main>
+<footer id="footer">
+  <div class="wrap">
+    <div class="formsec dark ft-form"><div class="box">
+      <div><h2 class="h3" id="ftf-t">Остались вопросы? Перезвоним</h2><p class="lead dim">Оставьте имя и телефон, менеджер ответит на вопросы и посчитает машину.</p></div>
+      <div>
+        <form class="form" data-form novalidate aria-labelledby="ftf-t">
+          <div class="field"><label for="f-name">Ваше имя</label><input class="input" id="f-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="f-phone">Номер телефона</label><input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></div>
+          <label class="consent"><input type="checkbox" required><span>Согласен с <a href="../privacy/">политикой конфиденциальности</a></span></label>
+          <button class="btn b b-red btn-lg" type="submit">Отправить заявку</button>
+        </form>
+        <div class="ok" role="status">Заявка принята<span class="sm">Менеджер перезвонит вам. Если удобнее переписываться, напишите нам сами.</span><div class="row"><a class="btn b b-line sm" href="https://t.me/VelesAutoDV_salecar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Написать в Telegram</a><a class="btn b b-line sm" href="https://max.ru/veles_auto" target="_blank" rel="noopener"><img class="ic" src="/veles-preview/ext/itome/img/max-messenger-icon.png" alt="" width="18" height="18">Написать в MAX</a></div></div>
+      </div>
+    </div></div>
+    <div class="ft">
+      <div>
+        <a href="../" class="logo"><img src="/veles-preview/ext/itome/img/header-logo.svg" alt="Veles Auto" width="148" height="40" style="height:40px;width:auto;margin-bottom:26px"></a>
+        <h4>Единый номер</h4>
+        <a class="ft-ph" href="tel:+79240078051">+7 (924) 007-80-51</a>
+        <p class="ft-note">Заявки принимаем круглосуточно<br>Пн–пт 10:00–19:00 по Владивостоку (МСК+7)</p>
+        <h4 style="margin-top:24px">г. Владивосток</h4>
+        <a href="https://yandex.ru/maps/org/veles_avto/85937108755/" target="_blank" rel="noopener">ул. Басаргина, д.&nbsp;36</a>
+        <p style="margin-top:8px"><a class="dim" href="mailto:VelesAutoDV@yandex.ru">VelesAutoDV@yandex.ru</a></p>
+      </div>
+      <details class="ft-acc" open>
+        <summary>Авто и услуги</summary>
+        <ul><li><a href="../sale/">Распродажа</a></li><li><a href="../catalog/">Авто в наличии</a></li><li><a href="../new-cars/">Новые из Китая</a></li><li><a href="https://catalog.veles-auto-dv.ru" target="_blank" rel="noopener">Аукционы и статистика ↗</a></li><li><a href="https://catalog.veles-auto-dv.ru/calculator/" target="_blank" rel="noopener">Калькулятор ↗</a></li><li><a href="https://catalog.veles-auto-dv.ru/auktsiony-moto/" target="_blank" rel="noopener">Мото ↗</a></li><li><a href="../rozigrish-2026/">Розыгрыш 2026</a></li></ul>
+      </details>
+      <details class="ft-acc" open>
+        <summary>Компания</summary>
+        <ul><li><a href="../work_scheme/">Схема работы</a></li><li><a href="../reviews/">Отзывы</a></li><li><a href="../clients/">Наши клиенты</a></li><li><a href="../company/">О компании</a></li><li><a href="../contacts/">Контакты</a></li><li><a href="../form/">Заявка на подбор</a></li></ul>
+      </details>
+      <div>
+        <h4>Мы на связи</h4>
+        <div class="ft-msg"><a class="btn b b-line sm" href="https://t.me/VelesAutoDV_salecar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Написать в Telegram</a><a class="btn b b-line sm" href="https://max.ru/veles_auto" target="_blank" rel="noopener"><img class="ic" src="/veles-preview/ext/itome/img/max-messenger-icon.png" alt="" width="18" height="18">Написать в MAX</a></div>
+        <div class="soc" style="margin:14px 0 0 -10px"><a href="https://vk.com/veles.auto" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg aria-hidden="true"><use href="#i-vk"/></svg></a><a href="https://www.youtube.com/channel/UChyQ2KL_CKnhDGA10yao7fg" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-yt"/></svg></a></div>
+      </div>
+    </div>
+    <div class="legal">
+      <p>ИП Ибрагимов Алексей Павлович · ИНН 253607753801 · ОГРНИП 323253600007976<br>Фактический адрес: Приморский край, г. Владивосток, ул. Басаргина, д.&nbsp;36</p>
+      <p>© 2026 «Veles Auto». Все права защищены.<br><a href="../oferta/">Договор оферты</a> · <a href="../privacy/">Политика конфиденциальности</a></p>
+      <a class="dev" href="https://t.me/IlyaChv" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-tg"/></svg><span>Разработка сайта</span><span class="dev-tip"><img src="../../assets/ilya-avatar.jpg" alt="" width="40" height="40" loading="lazy"><b>Илья Чувашов</b></span></a>
+    </div>
+  </div>
+</footer>
+<dialog id="lead" aria-labelledby="lead-t">
+  <button class="x" type="button" aria-label="Закрыть" data-close>×</button>
+  <h3 id="lead-t">Рассчитать стоимость авто</h3>
+  <p class="sub" id="lead-sub"></p>
+  <form class="form" data-form novalidate>
+    <p class="ctx" id="lead-ctx" hidden>Автомобиль: <b></b></p><input type="hidden" name="context" id="lead-ctx-in">
+    <div class="field" id="lead-wish"><label for="d-wish">Какая машина или бюджет <span class="dim">(необязательно)</span></label><input class="input" id="d-wish" name="wish" type="text" placeholder="Например, кроссовер до 2 млн"></div>
+    <p class="ctx" id="lead-cond" hidden>Без первоначального взноса · срок до 8 лет · для всех регионов России</p>
+    <div class="field" id="lead-credit" hidden><label for="d-pay">Первоначальный взнос, ₽ <span class="dim">(необязательно)</span></label><input class="input" id="d-pay" name="downpayment" type="text" inputmode="numeric" placeholder="Например, 300 000"></div>
+    <div class="field"><label for="d-name">Ваше имя</label><input class="input" id="d-name" name="name" type="text" autocomplete="name" required></div>
+    <div class="field"><label for="d-phone">Номер телефона</label><input class="input" id="d-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></div>
+    <fieldset><legend>Куда прислать ответ</legend><div class="opts"><label class="opt"><input type="radio" name="d-ch" value="call" checked><span>Позвонить</span></label><label class="opt"><input type="radio" name="d-ch" value="tg"><span>Telegram</span></label><label class="opt"><input type="radio" name="d-ch" value="max"><span>MAX</span></label></div></fieldset>
+    <label class="consent"><input type="checkbox" required><span>Согласен с <a href="../privacy/">политикой конфиденциальности</a></span></label>
+    <button class="btn b b-red btn-lg" type="submit" id="lead-btn">Получить расчёт</button>
+  </form>
+  <div class="ok" role="status">Заявка принята<span class="sm">Менеджер свяжется с вами тем способом, который вы выбрали. Если не хотите ждать, напишите нам сами.</span><div class="row"><a class="btn b b-line sm" href="https://t.me/VelesAutoDV_salecar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Написать в Telegram</a><a class="btn b b-line sm" href="https://max.ru/veles_auto" target="_blank" rel="noopener"><img class="ic" src="/veles-preview/ext/itome/img/max-messenger-icon.png" alt="" width="18" height="18">Написать в MAX</a></div></div>
+</dialog>
+<dialog id="lb" class="lb" aria-label="Просмотр фото">
+  <div class="lb-bar"><span id="lb-n"></span></div>
+  <button class="x" type="button" aria-label="Закрыть" data-close>×</button>
+  <button class="arr p" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="lb-stage"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></div>
+  <button class="arr n" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lb-cap"><span id="lb-cap"></span></div>
+</dialog>
+<aside class="corner" id="corner" aria-label="Авто в наличии" hidden></aside>
+<dialog id="gv" aria-labelledby="gv-t"><button class="x" type="button" aria-label="Закрыть" data-close>×</button><div id="gv-body"></div></dialog>
+<div class="mbar" id="mbar">
+  <button class="btn b b-red" type="button" data-lead="Рассчитать стоимость авто">Рассчитать авто</button>
+  <a class="ico" href="https://t.me/VelesAutoDV_salecar" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a>
+  <a class="ico" href="https://max.ru/veles_auto" target="_blank" rel="noopener" aria-label="Написать в MAX"><img src="/veles-preview/ext/itome/img/max-messenger-icon.png" alt="" width="24" height="24"></a>
+</div>
+<!-- mock: the discounts are invented values for the winter concept, not the dealer's offer -->
+<script type="application/json" id="d-sale">{"mock":true,"badge":"Новогодняя цена","items":[{"id":776,"pct":10},{"id":720,"pct":12},{"id":661,"pct":15},{"id":746,"pct":10},{"id":820,"pct":12},{"id":529,"pct":10},{"id":679,"pct":15},{"id":650,"pct":13}]}</script>
+
+<script src="../../assets/render.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

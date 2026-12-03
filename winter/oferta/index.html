@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Standard <head> stack for every Veles concept. Copy verbatim; do not add other CSS/JS frameworks. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- brand fonts used on the first screen: fetched before the CDN styles, so the text does not reflow when they swap in (CLS) -->
+<link rel="preload" href="/veles-preview/ext/itome/css/fonts/Golos-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/veles-preview/ext/itome/css/fonts/Golos-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/veles-preview/ext/itome/css/fonts/Golos-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/veles-preview/ext/itome/css/fonts/MuseoSansCyrl-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/veles-preview/ext/itome/css/fonts/MuseoSansCyrl-500.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Basecoat 1.3.0 precompiled (shadcn look, Tailwind 4.3 inside) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.3.0/dist/basecoat-nova.cdn.min.css">
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.3.0/dist/js/all.min.js" defer></script>
+<!-- Tailwind 4 browser build: compiles any utility class used on the page -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --color-brand: #DE2F39;
+    --color-ink: #212121;
+    --color-body: #6a6a6a;
+    --color-mist: #eeeeee;
+    --font-title: "Golos", system-ui, sans-serif;
+    --font-text: "MuseoSansCyrl", system-ui, sans-serif;
+  }
+</style>
+<!-- Brand layer (fonts + tokens) must load after Basecoat -->
+<link rel="stylesheet" href="../../assets/veles-base.css">
+<!-- Animation + sliders -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+
+<link rel="icon" href="/veles-preview/ext/itome/favicon/favicon.ico">
+<title>Договор оферты на логистические услуги и техобслуживание | Veles Auto</title>
+<meta name="description" content="Договор оферты Veles Auto на логистические услуги и техническое обслуживание автомобиля: предмет договора, порядок расчётов, ответственность сторон и прайс-лист услуг.">
+<link rel="canonical" href="https://veles-auto-dv.ru/oferta">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Veles Auto">
+<meta property="og:title" content="Договор оферты на логистические услуги и техобслуживание | Veles Auto">
+<meta property="og:description" content="Договор оферты Veles Auto на логистические услуги и техническое обслуживание автомобиля: предмет договора, порядок расчётов, ответственность сторон и прайс-лист услуг.">
+<meta property="og:url" content="https://veles-auto-dv.ru/oferta">
+<meta property="og:locale" content="ru_RU">
+<link rel="stylesheet" href="../../assets/kino.css">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/winter/winter.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoDealer","name":"Veles Auto","url":"https://veles-auto-dv.ru/","telephone":"+7-924-007-80-51","email":"VelesAutoDV@yandex.ru","address":{"@type":"PostalAddress","addressLocality":"Владивосток","streetAddress":"ул. Басаргина, д. 36","addressCountry":"RU"},"openingHours":"Mo-Fr 10:00-19:00","sameAs":["https://vk.com/veles.auto","https://t.me/VelesAutoDV_salecar","https://max.ru/veles_auto","https://www.youtube.com/channel/UChyQ2KL_CKnhDGA10yao7fg"]}</script>
+</head>
+<body data-root="../" data-skin="winter" data-popups-json="../../assets/winter/popups.json" data-inner>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-tg" viewBox="0 0 24 24"><path d="M3.75 11.697L18.028 6.07c.662-.245 1.241.165 1.027 1.19v-.002l-2.43 11.71c-.18.83-.663 1.032-1.338.64l-3.702-2.789-1.786 1.759c-.197.202-.364.372-.747.372l.263-3.852 6.862-6.337c.298-.269-.067-.42-.46-.153l-8.48 5.458L3.582 12.9c-.794-.258-.811-.812.168-1.203z"/></symbol>
+<symbol id="i-vk" viewBox="0 0 24 24"><path d="M12.8932 18C6.05994 18 2.16241 13.4955 2 6H5.42287C5.5353 11.5015 8.05867 13.8318 10.0574 14.3123V6H13.2805V10.7447C15.2543 10.5405 17.3277 8.37838 18.0273 6H21.2503C20.7132 8.93094 18.4646 11.0931 16.8656 11.982C18.4646 12.7027 21.0256 14.5886 22 18H18.4521C17.6901 15.7177 15.7914 13.9519 13.2805 13.7117V18H12.8932Z"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><path d="M17.846 5H6.154C3.86 5 2 6.84 2 9.109v5.782C2 17.161 3.86 19 6.154 19h11.692C20.14 19 22 17.16 22 14.891V9.109C22 6.839 20.14 5 17.846 5zm-2.809 7.281l-5.469 2.58a.22.22 0 0 1-.314-.196v-5.32a.22.22 0 0 1 .319-.194l5.469 2.742a.216.216 0 0 1-.005.39z"/></symbol>
+</svg>
+<header class="hdr" id="hdr">
+  <div class="hdr-top"><div class="wrap">
+    <a class="gv" href="../rozigrish-2026/">Розыгрыш 2 автомобилей и призов на 1 млн ₽</a>
+    <nav class="top-links" aria-label="Дополнительная навигация"><a href="../sale/">Распродажа</a><a href="../reviews/">Отзывы</a><a href="../clients/">Наши клиенты</a><a href="../contacts/">Контакты</a></nav>
+    <a class="ph-top" href="tel:+79240078051">+7 (924) 007-80-51</a>
+    <div class="soc"><a href="https://t.me/VelesAutoDV_salecar" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a><a href="https://max.ru/veles_auto" target="_blank" rel="noopener" aria-label="MAX"><img src="/veles-preview/ext/itome/img/max-messenger-icon.png" alt="" width="20" height="20"></a><a href="https://vk.com/veles.auto" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg aria-hidden="true"><use href="#i-vk"/></svg></a><a href="https://www.youtube.com/channel/UChyQ2KL_CKnhDGA10yao7fg" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-yt"/></svg></a></div>
+  </div></div>
+  <div class="hdr-main"><div class="wrap">
+    <a class="logo" href="../" aria-label="Veles Auto — на главную"><img src="/veles-preview/ext/itome/img/header-logo.svg" alt="Veles Auto" width="126" height="34"></a>
+    <nav class="nav" aria-label="Основная навигация"><a href="../catalog/">Авто в наличии</a><a href="../new-cars/">Новые из Китая</a><a href="https://catalog.veles-auto-dv.ru" target="_blank" rel="noopener">Аукционы<span class="ext" aria-hidden="true">↗</span></a><a href="../work_scheme/">Схема работы</a><a href="../company/">О компании</a></nav>
+    <a class="ph" href="tel:+79240078051">+7 (924) 007-80-51</a>
+    <div class="hdr-btns"><button class="btn b b-red sm" type="button" data-lead="Рассчитать стоимость авто">Рассчитать авто</button></div>
+    <button class="btn b b-red sm hdr-calc" type="button" data-lead="Рассчитать стоимость авто">Рассчитать</button>
+    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div></div>
+</header>
+<div class="panel" id="panel" role="dialog" aria-label="Меню" aria-modal="true">
+  <div class="panel-head">
+    <a class="logo" href="../"><img src="/veles-preview/ext/itome/img/header-logo.svg" alt="Veles Auto" width="126" height="34"></a>
+    <button class="burger" id="burger-x" type="button" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <a class="gv" href="../rozigrish-2026/">Розыгрыш 2 автомобилей и призов на 1 млн ₽</a>
+  <p class="grp">Каталог и подбор</p>
+  <nav aria-label="Каталог и подбор"><a href="../sale/">Распродажа</a><a href="../catalog/">Авто в наличии</a><a href="../new-cars/">Новые из Китая</a><a href="https://catalog.veles-auto-dv.ru" target="_blank" rel="noopener">Аукционы авто<small>Япония, Корея, Китай ↗</small></a><a href="https://catalog.veles-auto-dv.ru/auktsiony-moto/" target="_blank" rel="noopener">Мото<small>Аукционы Японии ↗</small></a></nav>
+  <p class="grp">О компании</p>
+  <nav aria-label="О компании"><a href="../work_scheme/">Схема работы</a><a href="../reviews/">Отзывы</a><a href="../clients/">Наши клиенты</a><a href="../company/">О компании</a><a href="../contacts/">Контакты</a></nav>
+  <div class="btns">
+    <button class="btn b b-red btn-lg" type="button" data-lead="Рассчитать стоимость авто">Рассчитать авто</button>
+    <a class="btn b b-line btn-lg" href="tel:+79240078051">+7 (924) 007-80-51</a>
+    <a class="btn b b-line btn-lg" href="https://t.me/VelesAutoDV_salecar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a>
+    <a class="btn b b-line btn-lg" href="https://max.ru/veles_auto" target="_blank" rel="noopener"><img class="ic" src="/veles-preview/ext/itome/img/max-messenger-icon.png" alt="" width="18" height="18">MAX</a>
+  </div>
+  <span class="hours">Пн–пт 10:00–19:00 по Владивостоку (МСК+7)</span>
+</div>
+<main>
+<section class="pagehero" aria-labelledby="ph-t"><div class="wrap">
+  <ol class="crumbs" aria-label="Хлебные крошки"><li><a href="../">Главная</a></li><li><span aria-current="page">Договор оферты</span></li></ol>
+  <h1 id="ph-t">Договор оферты</h1>
+  <p class="lead">На оказание логистических услуг и технического обслуживания автомобиля.</p>
+  
+</div></section>
+<section class="sec-s light" aria-label="Текст документа"><div class="wrap legal-wrap">
+  <nav aria-label="Содержание"><ol class="toc"><li><a href="#s1"><span>1.</span>Общие положения</a></li><li><a href="#s2"><span>2.</span>Термины и определения</a></li><li><a href="#s3"><span>3.</span>Предмет договора</a></li><li><a href="#s4"><span>4.</span>Порядок согласования и оказания услуг</a></li><li><a href="#s5"><span>5.</span>Стоимость услуг и порядок расчетов</a></li><li><a href="#s6"><span>6.</span>Юридическая сила переписки в мессенджерах</a></li><li><a href="#s7"><span>7.</span>Ответственность сторон</a></li><li><a href="#s8"><span>8.</span>Форс-мажор (Обстоятельства непреодолимой силы)</a></li><li><a href="#s9"><span>9.</span>Конфиденциальность и персональные данные</a></li><li><a href="#s10"><span>10.</span>Реквизиты Исполнителя</a></li><li><a href="#s11"><span>11.</span>Прайс-лист по обслуживанию и логистике автомобилей</a></li></ol></nav>
+  <div class="doc"><p class="tbd-block" style="margin-bottom:28px">Исполнителем в оферте указан ИП Семенов Илья Андреевич, а в реквизитах сайта — ИП Ибрагимов Алексей Павлович; в тексте встречаются три адреса почты. Какое юрлицо и какая почта верны — уточняется. Договора на покупку автомобиля на сайте нет: образец появится после согласования.</p><h2 id="s1">1. Общие положения</h2>
+<p>на оказание логистических услуг и технического обслуживания автомобиля</p>
+<p>Дата публикации: «22» июня 2026 г.</p>
+<p>Место публикации: Сеть Интернет / https://veles-auto-dv.ru</p>
+<p>Индивидуальный предприниматель Семенов Илья Андреевич, действующий на основании Листа записи ЕГРИП, именуемый в дальнейшем «Исполнитель», настоящим предлагает любому физическому или юридическому лицу, а также индивидуальному предпринимателю (в дальнейшем — «Заказчик»), заключить настоящий Договор-оферту (далее — «Договор») на указанных ниже условиях.</p>
+<h2 id="s2">2. Термины и определения</h2>
+<p>1. Оферта — настоящий документ, размещенный в сети Интернет или направленный Заказчику посредством мессенджеров/электронной почты.</p>
+<p>2. Акцепт оферты — полное и безоговорочной принятие условий Оферты Заказчиком путем совершения одного из следующих действий: отправка подтверждающего сообщения в мессенджер, проставление отметки («галочки») на сайте Исполнителя или осуществление (полное или частичное) оплаты услуг.</p>
+<p>3. Транспортное средство (Автомобиль) — автомобиль, принадлежащий Заказчику или приобретаемый им, в отношении которого оказываются услуги.</p>
+<h2 id="s3">3. Предмет договора</h2>
+<p>2.1. Исполнитель обязуется по заданию Заказчика оказать логистические услуги и/или услуги по техническому обслуживанию Автомобиля, а Заказчик обязуется оплатить эти услуги на условиях настоящего Договора.</p>
+<p>2.2. Логистические услуги включают в себя: сопровождение Автомобиля на территории РФ, доставку Автомобиля для прохождения испытательной лаборатории, размещение на парковке, доставку для передачи в логистическую компанию или выдачу уполномоченному лицу.</p>
+<p>2.3. Услуги по обслуживанию включают в себя: приобретение технических жидкостей, фильтров, деталей, запчастей и иных комплектующих, а также организацию работ по ремонту или замене комплектующих Автомобиля.</p>
+<p>2.4. Исполнитель вправе привлекать к исполнению своих обязательств по настоящему Договору третьих лиц (включая, но не ограничиваясь: станции технического обслуживания (СТО), автосервисы, водителей-перегонщиков, лаборатории, экспертов, логистические и транспортные компании) без предварительного письменного согласия Заказчика.</p>
+<h2 id="s4">4. Порядок согласования и оказания услуг</h2>
+<p>3.1. Конкретный перечень услуг, необходимых Заказчику, согласовывается Сторонами путем обмена сообщениями в мессенджерах (MAX, WhatsApp, Telegram) по номерам телефонов или учетным записям (аккаунтам), указанным в реквизитах или при отправке заявки.</p>
+<p>3.2. Направление Исполнителем ссылки на настоящую Оферту в мессенджер Заказчика признается надлежащим ознакомлением Заказчика с условиями оказания услуг и Прайс-листом.</p>
+<h2 id="s5">5. Стоимость услуг и порядок расчетов</h2>
+<p>4.1. Стоимость услуг определяется на основании Прайс-листа (Раздел 10 настоящего Договора), действующего на момент совершения Акцепта. Исполнитель вправе изменять Прайс-лист в одностороннем порядке, при этом стоимость уже оплаченных Заказчиком услуг изменению не подлежит.</p>
+<p>4.2. Оплата услуг Исполнителя, указанных в Прайс-листе, осуществляется Заказчиком в порядке 100% предоплаты, если иной порядок (например, постоплата или поэтапная оплата) не согласован Сторонами в мессенджере (MAX, WhatsApp, Telegram) при подтверждении заказа.</p>
+<p>4.3. Покупка технических жидкостей, деталей, запчастей, а также оплата услуг третьих лиц (включая СТО, автосервисы и лаборатории) осуществляются на условиях 100% предоплаты. Оплата стоимости указанных товаров и услуг производится Заказчиком напрямую на реквизиты, указанные Исполнителем (в том числе путем перечисления денежных средств на расчетный счет Исполнителя либо на счета третьих лиц по предоставленным Исполнителем реквизитам/счетам/ссылкам). К исполнению обязательств Исполнитель или привлеченные им третьи лица приступают только после подтверждения факта оплаты.</p>
+<p>4.4. Заказчик ознакомлен и согласен с тем, что указанные в Прайс-листе (Раздел 10) суммы являются исключительно агентским/сервисным вознаграждением Исполнителя за организацию, поиск, подбор и сопровождение. Данные суммы указаны без учета стоимости самих материалов, деталей, технических жидкостей, запасных частей, а также без учета стоимости непосредственных работ сторонних сервисов (СТО, мастеров, лабораторий и т.д.). Все материалы и работы сторонних специалистов оплачиваются Заказчиком дополнительно в соответствии с п. 4.3 настоящего Договора.</p>
+<p>4.5. К стоимости всех услуг Исполнителя, указанных в Прайс-листе (Раздел 10), дополнительно начисляется Налог на добавленную стоимость (НДС) в размере 5% (пять процентов). Сумма НДС подлежит уплате Заказчиком одновременно с оплатой стоимости соответствующих услуг.</p>
+<h2 id="s6">6. Юридическая сила переписки в мессенджерах</h2>
+<p>5.1. Стороны признают юридическую силу за электронными письмами, сообщениями и документами, направленными взаимно по электронной почте и/или через мессенджеры (MAX, WhatsApp, Telegram), привязанные к номерам телефонов или учетным записям Сторон.</p>
+<p>5.2. Сообщения, отправленные с указанных номеров/адресов/аккаунтов, приравниваются к документам, подписанным простой электронной подписью Сторон, и имеют силу письменных доказательств в суде.</p>
+<h2 id="s7">7. Ответственность сторон</h2>
+<p>6.1. Исполнитель не несет ответственности за сохранность Автомобиля исключительно в период его личного фактического управления или нахождения под его непосредственным контролем.</p>
+<p>6.2. С момента передачи Автомобиля третьим лицам (в том числе СТО, автосервисам, лабораториям, транспортным и логистическим компаниям) для выполнения соответствующих работ или услуг, ответственность за сохранность Автомобиля, качество выполненных работ, замену деталей и соблюдение сроков переходит на указанных третьих лиц. Исполнитель не несет ответственности за действия/бездействие СТО и иных привлеченных подрядчиков.</p>
+<p>6.3. Исполнитель не несет ответственности за скрытые дефекты Автомобиля, которые невозможно было обнаружить при визуальном осмотре, а также за задержки, вызванные действиями государственных органов (таможня, ГИБДД, пограничные службы, испытательные лаборатории).</p>
+<h2 id="s8">8. Форс-мажор (Обстоятельства непреодолимой силы)</h2>
+<p>7.1. Стороны освобождаются от ответственности за частичное или полное неисполнение обязательств по настоящему Договору, если это неисполнение явилось следствием обстоятельств непреодолимой силы, возникших после заключения Договора в результате событий чрезвычайного характера, которые Стороны не могли ни предвидеть, ни предотвратить разумными мерами.</p>
+<p>7.2. К обстоятельствам непреодолимой силы (форс-мажору) относятся: наводнения, пожары, землетрясения, иные стихийные бедствия, военные действия любого характера, акты терроризма, массовые беспорядки, зазабастовки, эпидемии, изменения законодательства РФ или других государств, акты и решения государственных органов (включая закрытие границ, запреты на ввоз/вывоз товаров, ограничения движения транспорта, приостановку работы таможенных постов или лабораторий), препятствующие исполнению обязательств.</p>
+<p>7.3. Исполнитель или Заказчик, для которого создалась невозможность исполнения обязательств, обязаны в кратчайший срок (но не позднее 3 (трех) рабочих дней) известить другую Сторону о наступлении, предполагаемом сроке действия и прекращении указанных обстоятельств через мессенджеры или электронную почту.</p>
+<p>7.4. Если обстоятельства непреодолимой силы продолжают действовать более 30 (тридцати) календарных дней, каждая из Сторон вправе расторгнуть настоящий Договор в одностороннем порядке, произведя взаиморасчеты за фактически оказанные на момент расторжения услуги и понесенные расходы.</p>
+<h2 id="s9">9. Конфиденциальность и персональные данные</h2>
+<p>8.1. Совершая Акцепт оферты, Заказчик свободно, своей волей и в своем интересе дает Исполнителю согласие на автоматизированную и неавтоматизированную обработку своих персональных данных (включая: ФИО, паспортные данные, адрес регистрации/проживания, номер телефона, адрес электронной почты, VIN-номер и иные характеристики Автомобиля) в целях исполнения настоящего Договора.</p>
+<p>8.2. Исполнитель обязуется обеспечивать конфиденциальность персональных данных Заказчика в соответствии с законодательством РФ.</p>
+<p>8.3. Заказчик соглашается с тем, что Исполнитель вправе передавать персональные данные Заказчика и сведения об Автомобиле третьим лицам (СТО, испытательным лабораториям, водителям, транспортным и страховым компаниям) исключительно в объемах, необходимых для выполнения обязательств по настоящему Договору.</p>
+<p>8.4. Настоящее согласие действует в течение всего срока действия Договора и может быть отозвано Заказчиком путем направления Исполнителю письменного уведомления.</p>
+<h2 id="s10">10. Реквизиты Исполнителя</h2>
+<p>Исполнитель:</p>
+<p>Индивидуальный предприниматель Семенов Илья Андреевич</p>
+<p>ИНН: 246402502490</p>
+<p>ОГРНИП: 324253600037220</p>
+<p>Адрес регистрации: Приморский край, г. Владивосток, ул. 50 лет ВЛКСМ, д. 30 б, кв. 58</p>
+<p>Телефон (для связи/мессенджеров): +7-924-007-80-51</p>
+<p>Email: Velesautodv@yandex.ru</p>
+<p>Банковские реквизиты:</p>
+<p>Р/с: 40802810750000412905</p>
+<p>К/с: 30101810600000000608</p>
+<p>БИК: 040813608</p>
+<h2 id="s11">11. Прайс-лист по обслуживанию и логистике автомобилей</h2>
+<p>ВАЖНОЕ ПРИМЕЧАНИЕ: Все указанные ниже цены включают в себя исключительно стоимость сервисных/организационных/логистических услуг Исполнителя. К указанной стоимости дополнительно начисляется НДС в размере 5%.</p>
+<p>Стоимость расходных материалов, запасных частей, технических жидкостей, а также непосредственная стоимость работ мастеров сторонних сервисных центров (СТО, детейлинг-студий, шиномонтажей и др.), госпошлины, страховки и пошлины лабораторий в данные тарифы НЕ ВХОДЯТ и оплачиваются Заказчиком отдельно.</p>
+<p>О возможности прошивки и русификации конкретной модели автомобиля уточняйте у сервис-менеджеров компании (Только автомобили из Японии и Кореи).</p>
+<div class="tblw"><table>
+<thead>
+<tr>
+<th>№</th>
+<th>Наименование услуги</th>
+<th>Стоимость услуг Исполнителя<br>(без учета НДС 5%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Логистические услуги по сопровождению автомобиля, импортированного из Китая (включая доставку в лабораторию, размещение на парковке, передачу в ТК/выдачу)</td>
+<td>25&nbsp;000&nbsp;₽</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Логистические услуги по сопровождению автомобиля, импортированного из Японии и Кореи (включая доставку в лабораторию, размещение на парковке, передачу в ТК/выдачу)</td>
+<td>11&nbsp;000&nbsp;₽</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Услуга по приобретению масел, антифриза и других технических жидкостей в автомобиле, а также фильтров (Работа по замене оплачивается отдельно)</td>
+<td>2&nbsp;500&nbsp;₽</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Услуги по приобретению резины (Шиномонтаж оплачивается отдельно)</td>
+<td>2&nbsp;500&nbsp;₽</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Услуги по приобретению дисков или целого комплекта колёс (Шиномонтаж оплачивается отдельно)</td>
+<td>2&nbsp;500&nbsp;₽</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Услуги по приобретению запчастей, любых видов дополнений к автомобилю, а также дополнительных расходников для последующих замен</td>
+<td>2&nbsp;500&nbsp;₽</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Покупка и установка SD карты для мультимедиа</td>
+<td>2&nbsp;000&nbsp;₽</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Услуги по прошивке и русификации multimedia (Программное обеспечение и работы мастера оплачиваются отдельно)</td>
+<td>3&nbsp;500&nbsp;₽</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Услуги по нанесению антикоррозийного покрытия на автомобиль (Состав и работа мастера оплачиваются отдельно)</td>
+<td>3&nbsp;500&nbsp;₽</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Установка охранного комплекса (Комплект сигнализации и работа мастеров оплачивается отдельно)</td>
+<td>3&nbsp;500&nbsp;₽</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Услуги по монтажу шумоизоляции на автомобиль (Материал и работа мастера оплачивается отдельно)</td>
+<td>3&nbsp;500&nbsp;₽</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Услуги по изготовлению и прошивке второго ключа (Изделие и работа мастера оплачиваются отдельно)</td>
+<td>2&nbsp;500&nbsp;₽</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Услуги по перешивке руля, сидений и других элементов салона (Материалы и работа мастера оплачиваются отдельно)</td>
+<td>3&nbsp;500&nbsp;₽</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Услуги по кузовному ремонту и покраске кузовных элементов (Материалы и работа мастера оплачиваются отдельно)</td>
+<td>2&nbsp;500&nbsp;₽</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Постановка автомобиля на учёт (Доверенность, страховка и тех. осмотр оплачиваются отдельно)</td>
+<td>17&nbsp;000&nbsp;₽</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Прохождение тех. осмотра</td>
+<td>4&nbsp;000&nbsp;₽</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Услуги по снятию тонировочной плёнки и клея (Работа мастера оплачивается отдельно)</td>
+<td>2&nbsp;500&nbsp;₽</td>
+</tr>
+</tbody>
+</table></div></div>
+</div></section>
+</main>
+<footer id="footer">
+  <div class="wrap">
+    
+    <div class="ft">
+      <div>
+        <a href="../" class="logo"><img src="/veles-preview/ext/itome/img/header-logo.svg" alt="Veles Auto" width="148" height="40" style="height:40px;width:auto;margin-bottom:26px"></a>
+        <h4>Единый номер</h4>
+        <a class="ft-ph" href="tel:+79240078051">+7 (924) 007-80-51</a>
+        <p class="ft-note">Заявки принимаем круглосуточно<br>Пн–пт 10:00–19:00 по Владивостоку (МСК+7)</p>
+        <h4 style="margin-top:24px">г. Владивосток</h4>
+        <a href="https://yandex.ru/maps/org/veles_avto/85937108755/" target="_blank" rel="noopener">ул. Басаргина, д.&nbsp;36</a>
+        <p style="margin-top:8px"><a class="dim" href="mailto:VelesAutoDV@yandex.ru">VelesAutoDV@yandex.ru</a></p>
+      </div>
+      <details class="ft-acc" open>
+        <summary>Авто и услуги</summary>
+        <ul><li><a href="../sale/">Распродажа</a></li><li><a href="../catalog/">Авто в наличии</a></li><li><a href="../new-cars/">Новые из Китая</a></li><li><a href="https://catalog.veles-auto-dv.ru" target="_blank" rel="noopener">Аукционы и статистика ↗</a></li><li><a href="https://catalog.veles-auto-dv.ru/calculator/" target="_blank" rel="noopener">Калькулятор ↗</a></li><li><a href="https://catalog.veles-auto-dv.ru/auktsiony-moto/" target="_blank" rel="noopener">Мото ↗</a></li><li><a href="../rozigrish-2026/">Розыгрыш 2026</a></li></ul>
+      </details>
+      <details class="ft-acc" open>
+        <summary>Компания</summary>
+        <ul><li><a href="../work_scheme/">Схема работы</a></li><li><a href="../reviews/">Отзывы</a></li><li><a href="../clients/">Наши клиенты</a></li><li><a href="../company/">О компании</a></li><li><a href="../contacts/">Контакты</a></li><li><a href="../form/">Заявка на подбор</a></li></ul>
+      </details>
+      <div>
+        <h4>Мы на связи</h4>
+        <div class="ft-msg"><a class="btn b b-line sm" href="https://t.me/VelesAutoDV_salecar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Написать в Telegram</a><a class="btn b b-line sm" href="https://max.ru/veles_auto" target="_blank" rel="noopener"><img class="ic" src="/veles-preview/ext/itome/img/max-messenger-icon.png" alt="" width="18" height="18">Написать в MAX</a></div>
+        <div class="soc" style="margin:14px 0 0 -10px"><a href="https://vk.com/veles.auto" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg aria-hidden="true"><use href="#i-vk"/></svg></a><a href="https://www.youtube.com/channel/UChyQ2KL_CKnhDGA10yao7fg" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-yt"/></svg></a></div>
+      </div>
+    </div>
+    <div class="legal">
+      <p>ИП Ибрагимов Алексей Павлович · ИНН 253607753801 · ОГРНИП 323253600007976<br>Фактический адрес: Приморский край, г. Владивосток, ул. Басаргина, д.&nbsp;36</p>
+      <p>© 2026 «Veles Auto». Все права защищены.<br><a href="../oferta/">Договор оферты</a> · <a href="../privacy/">Политика конфиденциальности</a></p>
+      <a class="dev" href="https://t.me/IlyaChv" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-tg"/></svg><span>Разработка сайта</span><span class="dev-tip"><img src="../../assets/ilya-avatar.jpg" alt="" width="40" height="40" loading="lazy"><b>Илья Чувашов</b></span></a>
+    </div>
+  </div>
+</footer>
+<dialog id="lead" aria-labelledby="lead-t">
+  <button class="x" type="button" aria-label="Закрыть" data-close>×</button>
+  <h3 id="lead-t">Рассчитать стоимость авто</h3>
+  <p class="sub" id="lead-sub"></p>
+  <form class="form" data-form novalidate>
+    <p class="ctx" id="lead-ctx" hidden>Автомобиль: <b></b></p><input type="hidden" name="context" id="lead-ctx-in">
+    <div class="field" id="lead-wish"><label for="d-wish">Какая машина или бюджет <span class="dim">(необязательно)</span></label><input class="input" id="d-wish" name="wish" type="text" placeholder="Например, кроссовер до 2 млн"></div>
+    <p class="ctx" id="lead-cond" hidden>Без первоначального взноса · срок до 8 лет · для всех регионов России</p>
+    <div class="field" id="lead-credit" hidden><label for="d-pay">Первоначальный взнос, ₽ <span class="dim">(необязательно)</span></label><input class="input" id="d-pay" name="downpayment" type="text" inputmode="numeric" placeholder="Например, 300 000"></div>
+    <div class="field"><label for="d-name">Ваше имя</label><input class="input" id="d-name" name="name" type="text" autocomplete="name" required></div>
+    <div class="field"><label for="d-phone">Номер телефона</label><input class="input" id="d-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></div>
+    <fieldset><legend>Куда прислать ответ</legend><div class="opts"><label class="opt"><input type="radio" name="d-ch" value="call" checked><span>Позвонить</span></label><label class="opt"><input type="radio" name="d-ch" value="tg"><span>Telegram</span></label><label class="opt"><input type="radio" name="d-ch" value="max"><span>MAX</span></label></div></fieldset>
+    <label class="consent"><input type="checkbox" required><span>Согласен с <a href="../privacy/">политикой конфиденциальности</a></span></label>
+    <button class="btn b b-red btn-lg" type="submit" id="lead-btn">Получить расчёт</button>
+  </form>
+  <div class="ok" role="status">Заявка принята<span class="sm">Менеджер свяжется с вами тем способом, который вы выбрали. Если не хотите ждать, напишите нам сами.</span><div class="row"><a class="btn b b-line sm" href="https://t.me/VelesAutoDV_salecar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Написать в Telegram</a><a class="btn b b-line sm" href="https://max.ru/veles_auto" target="_blank" rel="noopener"><img class="ic" src="/veles-preview/ext/itome/img/max-messenger-icon.png" alt="" width="18" height="18">Написать в MAX</a></div></div>
+</dialog>
+<dialog id="lb" class="lb" aria-label="Просмотр фото">
+  <div class="lb-bar"><span id="lb-n"></span></div>
+  <button class="x" type="button" aria-label="Закрыть" data-close>×</button>
+  <button class="arr p" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="lb-stage"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></div>
+  <button class="arr n" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lb-cap"><span id="lb-cap"></span></div>
+</dialog>
+<aside class="corner" id="corner" aria-label="Авто в наличии" hidden></aside>
+<dialog id="gv" aria-labelledby="gv-t"><button class="x" type="button" aria-label="Закрыть" data-close>×</button><div id="gv-body"></div></dialog>
+<div class="mbar" id="mbar">
+  <button class="btn b b-red" type="button" data-lead="Рассчитать стоимость авто">Рассчитать авто</button>
+  <a class="ico" href="https://t.me/VelesAutoDV_salecar" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a>
+  <a class="ico" href="https://max.ru/veles_auto" target="_blank" rel="noopener" aria-label="Написать в MAX"><img src="/veles-preview/ext/itome/img/max-messenger-icon.png" alt="" width="24" height="24"></a>
+</div>
+<!-- mock: the discounts are invented values for the winter concept, not the dealer's offer -->
+<script type="application/json" id="d-sale">{"mock":true,"badge":"Новогодняя цена","items":[{"id":776,"pct":10},{"id":720,"pct":12},{"id":661,"pct":15},{"id":746,"pct":10},{"id":820,"pct":12},{"id":529,"pct":10},{"id":679,"pct":15},{"id":650,"pct":13}]}</script>
+
+<script src="../../assets/render.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

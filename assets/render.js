@@ -40,6 +40,7 @@
   function carCard(c, o) {
     o = o || {};
     var flags = '';
+    if (c.sale) flags += '<span class="flag sale">' + esc(c.sale) + '</span>';
     if (c.sold) flags += '<span class="flag k">Продано</span>';
     else if (c.loc === 'rf') flags += '<span class="flag">В наличии в РФ</span>';
     // one flag on the photo, only when it changes the decision (sold / already in Russia); catalogue badges are not shown on the card
@@ -51,7 +52,7 @@
       '<p class="m">' + [c.year, num(c.km) + NB + 'км', c.body].filter(Boolean).join(SEP) + '</p>' +
       '<p class="m">' + [liters(c.engine), c.fuel.toLowerCase(), c.drive.toLowerCase() + NB + 'привод'].filter(Boolean).join(SEP) + '</p>' +
       tags(c.tags) +
-      '<p class="p">' + rub(c.price) + '</p><p class="cr">' + (c.sold ? 'Привезём такой же под заказ' : 'В кредит от ' + rub(c.credit) + '/мес') + '</p></div></a>';
+      '<p class="p">' + rub(c.price) + (c.old ? ' <s class="was">' + rub(c.old) + '</s>' : '') + '</p><p class="cr">' + (c.sold ? 'Привезём такой же под заказ' : 'В кредит от ' + rub(c.credit) + '/мес') + '</p></div></a>';
   }
   function newCarCard(c, o) {
     o = o || {};
@@ -78,13 +79,17 @@
     return p.map(function (x) { return (p.length > 1 ? '<b>' + x[0] + ':</b> ' : '') + esc(x[1]); }).join('<br>');
   }
   function rvCar(r) { return r.car || r.brand || ''; }
+  // source platform of a review: mark in the card corner (drawn in CSS, no third-party images) and a link to the review on that platform
+  var SRC = { yandex: ['Я', 'Отзыв с Яндекс Карт', 'Отзыв на Яндекс Картах'], '2gis': ['2ГИС', 'Отзыв из 2ГИС', 'Отзыв в 2ГИС'], 'vl.ru': ['VL.ru', 'Отзыв с vl.ru', 'Отзыв на vl.ru'] };
+  function rvMark(r) { return '<span class="rv-mk mk-' + r.source.replace('.', '') + '" role="img" aria-label="' + SRC[r.source][1] + '">' + SRC[r.source][0] + '</span>'; }
+  function rvLink(r) { return '<a class="rv-link" href="' + esc(r.source_url) + '" target="_blank" rel="noopener">' + SRC[r.source][2] + NB + '↗</a>'; }
   // dark slide for the home swiper
   function reviewSlide(r) {
     var ph = r.photos.length ? '<div class="rv-ph"><img src="' + esc(r.photos[0]) + '" alt="Фото автомобиля из отзыва, автор ' + esc(r.author) + '" loading="lazy">' + (r.photos.length > 1 ? '<span class="ph-n" aria-label="ещё фото: ' + (r.photos.length - 1) + '">+' + (r.photos.length - 1) + '</span>' : '') + '</div>' : '';
-    return '<div class="swiper-slide rv-card"><article>' + ph + '<div class="rv-body">' + stars(r.rating) +
+    return '<div class="swiper-slide rv-card"><article>' + ph + rvMark(r) + '<div class="rv-body">' + stars(r.rating) +
       '<span class="rv-car"' + (rvCar(r) ? '' : ' aria-hidden="true"') + '>' + esc(rvCar(r)) + '</span>' +
       '<p class="rv-text clamp">' + rvText(r) + '</p><button class="rv-more" type="button" aria-expanded="false" hidden>Читать полностью</button>' +
-      '<div class="rv-foot"><b>' + esc(r.author) + '</b><time datetime="' + r.date + '">' + date(r.date) + '</time></div></div></article></div>';
+      rvLink(r) + '<div class="rv-foot"><b>' + esc(r.author) + '</b><time datetime="' + r.date + '">' + date(r.date) + '</time></div></div></article></div>';
   }
   // light card for /reviews and car pages
   function reviewCard(r, o) {
@@ -94,11 +99,11 @@
       ph = '<button class="rv-ph" type="button" data-lb="rv-' + o.i + '" data-full="' + esc(r.photos[0]) + '" data-cap="' + esc(r.author + (rvCar(r) ? ' · ' + rvCar(r) : '')) + '" aria-label="Открыть фото из отзыва"><img src="' + esc(r.photos[0]) + '" alt="Фото автомобиля из отзыва, автор ' + esc(r.author) + '" loading="lazy">' + (r.photos.length > 1 ? '<span class="ph-n">+' + (r.photos.length - 1) + '</span>' : '') + '</button>';
       r.photos.slice(1).forEach(function (p) { ph += '<span hidden data-lb="rv-' + o.i + '" data-full="' + esc(p) + '" data-cap="' + esc(r.author) + '"></span>'; });
     }
-    return '<article class="rvc">' + ph + '<div class="rv-body">' + stars(r.rating) +
+    return '<article class="rvc">' + ph + rvMark(r) + '<div class="rv-body">' + stars(r.rating) +
       '<span class="rv-car"' + (rvCar(r) ? '' : ' aria-hidden="true"') + '>' + esc(rvCar(r)) + '</span>' +
       '<p class="rv-text clamp">' + rvText(r) + '</p><button class="rv-more" type="button" aria-expanded="false" hidden>Читать полностью</button>' +
       (r.car && o.find ? '<p class="rv-find"><button class="link back" type="button" data-lead="Найти похожую" data-ctx="' + esc(r.car) + '" data-sub="Подберём такую же модель и посчитаем цену на сегодня.">Найти похожую машину</button></p>' : '') +
-      '<div class="rv-foot"><b>' + esc(r.author) + '</b><time datetime="' + r.date + '">' + date(r.date) + '</time></div></div></article>';
+      rvLink(r) + '<div class="rv-foot"><b>' + esc(r.author) + '</b><time datetime="' + r.date + '">' + date(r.date) + '</time></div></div></article>';
   }
   /* car pages: one view for the build (default car with its detail record) and the browser (?id= from the catalog data) */
   function tbd(t) { return '<span class="tbd">' + t + '</span>'; }
@@ -133,9 +138,10 @@
     var calc = sold ? { lead: 'Привезти такой же', sub: 'Подберём такую же машину на аукционе и посчитаем цену на сегодня.', btn: 'Привезти такой же' } : { lead: 'Рассчитать до моего города', sub: 'Назовите город: посчитаем доставку и итоговую сумму.', btn: 'Рассчитать до моего города' };
     var cAttr = ' data-ctx="' + esc(ctx) + '"';
     var side = '<aside class="cp-side"><div class="pcard">' +
+      (c.sale ? '<p class="sale-tag"><span class="flag sale">' + esc(c.sale) + '</span></p>' : '') +
       '<p class="tags">' + tg.map(esc).join(SEP) + '</p>' +
       '<p class="meta">' + meta.filter(Boolean).join(SEP) + '</p>' +
-      '<p class="price">' + rub(c.price) + '</p>' +
+      '<p class="price">' + rub(c.price) + (c.old ? ' <s class="was">' + rub(c.old) + '</s>' : '') + '</p>' +
       '<p class="pdate">' + (sold ? 'Автомобиль продан. Такой же привезём под заказ.' : 'Цена во Владивостоке по актуальному курсу') + '</p>' + hpNote +
       '<details class="brk"><summary>Из чего складывается цена</summary>' +
       '<p class="brk-inc">В цену входят автомобиль, доставка до Владивостока, таможенная пошлина, утильсбор, оформление СБКТС и ЭПТС и комиссия компании.</p>' +
@@ -144,7 +150,7 @@
       '<div class="acts"><button class="btn b b-red btn-lg" type="button" data-lead="' + calc.lead + '"' + cAttr + ' data-sub="' + calc.sub + '">' + calc.btn + '</button>' +
       (sold ? '' : '<button class="btn b b-line btn-md" type="button" data-lead="Купить в кредит" data-kind="credit"' + cAttr + ' data-sub="Кредитный специалист расскажет об условиях и посчитает платёж." data-btn="Узнать условия">В кредит от ' + rub(c.credit) + '/мес</button>') +
       '<div class="msgs"><a class="btn b b-line btn-md" href="' + esc(tgHref) + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a><a class="btn b b-line btn-md" href="' + o.max + '" target="_blank" rel="noopener">' + o.maxIco + 'MAX</a></div></div>' +
-      (sold ? '' : '<p class="fnote">' + tbd('ставка, срок и полная стоимость кредита — уточняются') + '</p>') +
+      (sold ? '' : '<p class="fnote">' + tbd('ставка и полная стоимость кредита — уточняются') + '</p>') +
       '</div></aside>';
     var key, specs;
     if (isNew) {
@@ -195,7 +201,8 @@
       return out;
     }
     var out = build(true);
-    return out.length < n ? build(false) : out;
+    if (out.length < n) out = build(false);
+    return out.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
   }
   return { esc: esc, num: num, rub: rub, liters: liters, date: date, plural: plural, carCard: carCard, newCarCard: newCarCard, clientCard: clientCard, reviewSlide: reviewSlide, reviewCard: reviewCard, carView: carView, similar: similar, tileAsk: tileAsk, pickReviews: pickReviews, nbsp: nbsp, NB: NB };
 });
