@@ -37,10 +37,12 @@
     list = list.filter(function (t) { return t !== 'Лучшая цена'; });
     return list.length ? '<p class="tags">' + list.map(esc).join(SEP) + '</p>' : '';
   }
+  // winter: the badge shows the car's own percent (U+2212 minus); the name is read out as a sentence
+  function saleFlag(c) { return '<span class="flag sale" role="img" aria-label="Скидка ' + c.pct + '%">−' + c.pct + '%</span>'; }
   function carCard(c, o) {
     o = o || {};
     var flags = '';
-    if (c.sale) flags += '<span class="flag sale">' + esc(c.sale) + '</span>';
+    if (c.sale) flags += saleFlag(c);
     if (c.sold) flags += '<span class="flag k">Продано</span>';
     else if (c.loc === 'rf') flags += '<span class="flag">В наличии в РФ</span>';
     // one flag on the photo, only when it changes the decision (sold / already in Russia); catalogue badges are not shown on the card
@@ -65,12 +67,13 @@
       (hp ? '<p class="tags">' + hp + '</p>' : '') +
       '<p class="p">' + rub(c.price) + '</p><p class="cr">В кредит от ' + rub(c.credit) + '/мес</p></div></a>';
   }
-  function clientCard(c) {
+  // o.btn: the button class; the dark home row passes 'b-line', the light /clients grid keeps the default
+  function clientCard(c, o) {
     var t = c.title + (c.year ? ' ' + c.year : '');
-    return '<article class="cl"><div class="car-img"><img src="' + esc(c.img) + '" alt="' + esc(t) + '" loading="lazy" width="380" height="285"></div>' +
+    return '<article class="cl"><button class="car-img" type="button" data-lb="cl" data-full="' + esc(c.img) + '" data-cap="' + esc(t + ' · для ' + c.who + ' из ' + c.place) + '" aria-label="Увеличить фото: ' + esc(t) + '"><img src="' + esc(c.img) + '" alt="' + esc(t) + '" loading="lazy" width="380" height="285"></button>' +
       '<div class="cl-b"><h3>' + esc(t) + '</h3><p class="for">Для ' + esc(c.who) + ' из <span class="nb">' + esc(c.place).replace(/^г\. /, 'г.' + NB) + '</span></p>' +
       '<small>Итоговая стоимость</small><p class="p">' + rub(c.price) + '</p>' +
-      '<button class="btn b b-ink btn-md" type="button" data-lead="Хочу такой же" data-ctx="' + esc(t) + '" data-sub="Посчитаем, сколько такая машина стоит сегодня: по текущим торгам и курсу.">Хочу такой же</button></div></article>';
+      '<button class="btn b ' + ((o && o.btn) || 'b-ink') + ' btn-md" type="button" data-lead="Хочу такой же" data-ctx="' + esc(t) + '" data-sub="Посчитаем, сколько такая машина стоит сегодня: по текущим торгам и курсу.">Хочу такой же</button></div></article>';
   }
   function stars(n) { return '<div class="stars" role="img" aria-label="Оценка ' + n + ' из 5">' + '★★★★★'.slice(0, n) + '</div>'; }
   // full review text: pros, cons, comment; labels only when the review has more than one part
@@ -79,10 +82,10 @@
     return p.map(function (x) { return (p.length > 1 ? '<b>' + x[0] + ':</b> ' : '') + esc(x[1]); }).join('<br>');
   }
   function rvCar(r) { return r.car || r.brand || ''; }
-  // source platform of a review: mark in the card corner (drawn in CSS, no third-party images) and a link to the review on that platform
-  var SRC = { yandex: ['Я', 'Отзыв с Яндекс Карт', 'Отзыв на Яндекс Картах'], '2gis': ['2ГИС', 'Отзыв из 2ГИС', 'Отзыв в 2ГИС'], 'vl.ru': ['VL.ru', 'Отзыв с vl.ru', 'Отзыв на vl.ru'] };
-  function rvMark(r) { return '<span class="rv-mk mk-' + r.source.replace('.', '') + '" role="img" aria-label="' + SRC[r.source][1] + '">' + SRC[r.source][0] + '</span>'; }
-  function rvLink(r) { return '<a class="rv-link" href="' + esc(r.source_url) + '" target="_blank" rel="noopener">' + SRC[r.source][2] + NB + '↗</a>'; }
+  // source platform of a review: the platform's own icon in the card corner (assets/pl/, set in CSS) and a link to the review on that platform
+  var SRC = { yandex: ['Отзыв с Яндекс Карт', 'Отзыв на Яндекс Картах'], '2gis': ['Отзыв из 2ГИС', 'Отзыв в 2ГИС'], 'vl.ru': ['Отзыв с vl.ru', 'Отзыв на vl.ru'] };
+  function rvMark(r) { return '<span class="rv-mk mk-' + r.source.replace('.', '') + '" role="img" aria-label="' + SRC[r.source][0] + '"></span>'; }
+  function rvLink(r) { return '<a class="rv-link" href="' + esc(r.source_url) + '" target="_blank" rel="noopener">' + SRC[r.source][1] + NB + '↗</a>'; }
   // dark slide for the home swiper
   function reviewSlide(r) {
     var ph = r.photos.length ? '<div class="rv-ph"><img src="' + esc(r.photos[0]) + '" alt="Фото автомобиля из отзыва, автор ' + esc(r.author) + '" loading="lazy">' + (r.photos.length > 1 ? '<span class="ph-n" aria-label="ещё фото: ' + (r.photos.length - 1) + '">+' + (r.photos.length - 1) + '</span>' : '') + '</div>' : '';
@@ -138,7 +141,7 @@
     var calc = sold ? { lead: 'Привезти такой же', sub: 'Подберём такую же машину на аукционе и посчитаем цену на сегодня.', btn: 'Привезти такой же' } : { lead: 'Рассчитать до моего города', sub: 'Назовите город: посчитаем доставку и итоговую сумму.', btn: 'Рассчитать до моего города' };
     var cAttr = ' data-ctx="' + esc(ctx) + '"';
     var side = '<aside class="cp-side"><div class="pcard">' +
-      (c.sale ? '<p class="sale-tag"><span class="flag sale">' + esc(c.sale) + '</span></p>' : '') +
+      (c.sale ? '<p class="sale-tag">' + saleFlag(c) + '</p>' : '') +
       '<p class="tags">' + tg.map(esc).join(SEP) + '</p>' +
       '<p class="meta">' + meta.filter(Boolean).join(SEP) + '</p>' +
       '<p class="price">' + rub(c.price) + (c.old ? ' <s class="was">' + rub(c.old) + '</s>' : '') + '</p>' +

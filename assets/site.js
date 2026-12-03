@@ -118,7 +118,9 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* video: load the player only on click */
-  $$('[data-video]').forEach(function (b) { b.addEventListener('click', function () { var f = document.createElement('iframe'); f.src = b.getAttribute('data-video'); f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'Видео Veles Auto'; b.appendChild(f); b.style.cursor = 'default'; }, { once: true }); });
+  $$('[data-video]').forEach(function (b) { b.addEventListener('click', function () { var f = document.createElement('iframe'), u = b.getAttribute('data-video'); f.src = u + (u.indexOf('?') > -1 ? '&' : '?') + 'autoplay=1'; f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'Видео Veles Auto';
+    /* an iframe may not sit inside a button: a plain box with the button's classes takes its place */
+    var w = document.createElement('div'); w.className = b.className; w.style.cursor = 'default'; w.appendChild(f); b.replaceWith(w); f.focus(); }, { once: true }); });
   /* map: load on click */
   $$('[data-map]').forEach(function (b) { b.addEventListener('click', function () { var box = b.closest('.mapbox'), f = document.createElement('iframe'); f.src = b.getAttribute('data-map'); f.title = 'Карта: офис Veles Auto'; f.loading = 'lazy'; box.appendChild(f); }); });
 
@@ -177,11 +179,19 @@ document.addEventListener('DOMContentLoaded', function () {
     function showGv() {
       if (mode === 'card' || (!demo && sessionStorage.getItem(KEY_GV))) return;
       load().then(function (d) {
-        if (busy()) return;
-        var g = d.gv;
-        $('#gv-body').innerHTML = VR.nbsp('<h3 id="gv-t">' + g.title + '</h3><ul class="gv-l">' + g.lines.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul><div class="row"><a class="btn b b-red btn-md" href="' + ROOT + g.href + '">' + g.btn + '</a></div>');
-        if (!demo) sessionStorage.setItem(KEY_GV, '1');
-        gv.showModal();
+        var g = d.gv, btn = '<div class="row"><a class="btn b b-red btn-md" href="' + ROOT + g.href + '">' + g.btn + '</a></div>';
+        /* the banner when it loads (its alt repeats the words on the banner), else the giveaway facts as text */
+        var open = function (pic) {
+          if (busy()) return;
+          gv.classList.toggle('pic', !!pic);
+          $('#gv-body').innerHTML = pic ? '<img id="gv-t" src="' + VR.esc(pic) + '" alt="' + VR.esc(g.img.alt) + '">' + btn
+            : VR.nbsp('<h3 id="gv-t">' + g.title + '</h3><ul class="gv-l">' + g.lines.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>' + btn);
+          if (!demo) sessionStorage.setItem(KEY_GV, '1');
+          gv.showModal();
+        };
+        var src = g.img && (window.matchMedia('(max-width:700px)').matches ? g.img.m : g.img.d), im = new Image();
+        if (!src) return open();
+        im.onload = function () { open(src); }; im.onerror = function () { open(); }; im.src = src;
       });
     }
     setTimeout(showCard, demo ? 0 : CARD_DELAY);
@@ -193,9 +203,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var box = $(o.box); if (!box) return;
     var items = o.items, bar = $('#fbar'), sort = $('[data-sort]'), cnt = $('#f-cnt'), more = $('#f-more'), reset = $('#f-reset'), open = $('#f-open'), shown = o.page;
     var qs = new URLSearchParams(location.search);
-    $$('[data-f]', bar).forEach(function (el) { var v = qs.get(el.getAttribute('data-f')); if (v == null) return; if (el.type === 'checkbox') el.checked = v === '1'; else { el.value = v; if (el.tagName === 'SELECT' && el.selectedIndex < 0) el.selectedIndex = 0; } });
-    function state() { var s = {}; $$('[data-f]', bar).forEach(function (el) { s[el.getAttribute('data-f')] = el.type === 'checkbox' ? el.checked : el.value.trim(); }); return s; }
-    function active(s) { var n = 0; $$('[data-f]', bar).forEach(function (el) { var k = el.getAttribute('data-f'); if (el.type === 'checkbox' ? el.checked !== el.defaultChecked : !!s[k]) n++; }); return n; }
+    $$('[data-f]').forEach(function (el) { var v = qs.get(el.getAttribute('data-f')); if (v == null) return; if (el.type === 'checkbox') el.checked = v === '1'; else { el.value = v; if (el.tagName === 'SELECT' && el.selectedIndex < 0) el.selectedIndex = 0; } });
+    function state() { var s = {}; $$('[data-f]').forEach(function (el) { s[el.getAttribute('data-f')] = el.type === 'checkbox' ? el.checked : el.value.trim(); }); return s; }
+    function active(s) { var n = 0; $$('[data-f]').forEach(function (el) { var k = el.getAttribute('data-f'); if (el.type === 'checkbox' ? el.checked !== el.defaultChecked : !!s[k]) n++; }); return n; }
     function draw(resetPage) {
       var s = state(); if (resetPage) shown = o.page;
       var list = items.filter(function (it) { return o.match(it, s); });
@@ -209,6 +219,8 @@ document.addEventListener('DOMContentLoaded', function () {
       scrub(box); chkClamp();
     }
     bar.addEventListener('input', function () { draw(true); }); bar.addEventListener('change', function () { draw(true); });
+    /* a control of the bar that stands outside the form (form="fbar") sends its events past it */
+    $$('[data-f]').filter(function (el) { return !bar.contains(el); }).forEach(function (el) { el.addEventListener('change', function () { draw(true); }); });
     bar.addEventListener('submit', function (e) { e.preventDefault(); });
     sort.addEventListener('change', function () { draw(true); });
     more.addEventListener('click', function () { shown += o.page; draw(false); });
@@ -296,14 +308,5 @@ document.addEventListener('DOMContentLoaded', function () {
     gsap.from($$('.wi', el), { yPercent: 115, duration: 1, ease: 'power3.out', stagger: .07, delay: .15 });
   });
   $$('.rv').forEach(function (el) { gsap.from(el, { opacity: 0, duration: .4, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } }); });
-  var sec = $('#scheme');
-  if (sec) gsap.matchMedia().add('(min-width:1024px)', function () {
-    var track = $('.sch-track', sec), pin = $('.sch-pin', sec);
-    sec.classList.add('h-mode');
-    var dist = function () { return Math.max(0, track.scrollWidth - innerWidth); };
-    gsap.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: pin, start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: .6, invalidateOnRefresh: true, anticipatePin: 1 } });
-    gsap.to('.sch-bar i', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: pin, start: 'top top', end: function () { return '+=' + dist(); }, scrub: true, invalidateOnRefresh: true } });
-    return function () { sec.classList.remove('h-mode'); };
-  });
   addEventListener('load', function () { ScrollTrigger.refresh(); });
 });

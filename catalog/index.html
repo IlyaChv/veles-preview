@@ -63,8 +63,10 @@
   </div></div>
   <div class="hdr-main"><div class="wrap">
     <a class="logo" href="../" aria-label="Veles Auto — на главную"><img src="/veles-preview/ext/itome/img/header-logo.svg" alt="Veles Auto" width="126" height="34"></a>
-    <nav class="nav" aria-label="Основная навигация"><a href="../catalog/" aria-current="page">Авто в наличии</a><a href="../new-cars/">Новые из Китая</a><a href="https://catalog.veles-auto-dv.ru" target="_blank" rel="noopener">Аукционы<span class="ext" aria-hidden="true">↗</span></a><a href="../work_scheme/">Схема работы</a><a href="../company/">О компании</a></nav>
+    <nav class="nav" aria-label="Основная навигация"><a href="../new-cars/">Новые из Китая</a><a href="https://catalog.veles-auto-dv.ru" target="_blank" rel="noopener">Аукционы<span class="ext" aria-hidden="true">↗</span></a><a href="../work_scheme/">Схема работы</a><a href="../company/">О компании</a></nav>
     <a class="ph" href="tel:+79240078051">+7 (924) 007-80-51</a>
+    <a class="btn b b-line sm hdr-cat" href="../catalog/" aria-current="page">Авто в наличии</a>
+    <a class="burger ph-ico" href="tel:+79240078051" aria-label="Позвонить: +7 (924) 007-80-51"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
     <div class="hdr-btns"><button class="btn b b-red sm" type="button" data-lead="Рассчитать стоимость авто">Рассчитать авто</button></div>
     <button class="btn b b-red sm hdr-calc" type="button" data-lead="Рассчитать стоимость авто">Рассчитать</button>
     <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -100,7 +102,7 @@
   <div class="wrap">
     <div class="fwrap">
       <button class="btn b b-ink btn-md f-open" id="f-open" type="button" aria-expanded="false" aria-controls="fbar">Фильтры<span></span></button>
-      <form class="fbar" id="fbar" aria-label="Фильтры">
+      <form class="fbar f4" id="fbar" aria-label="Фильтры">
         <div class="fld"><label for="f-brand">Марка</label><select class="sel" id="f-brand" data-f="brand"><option value="">Любая</option><option>Daihatsu</option><option>Honda</option><option>Mazda</option><option>Nissan</option><option>Suzuki</option><option>Toyota</option></select></div>
         <div class="fld"><label for="f-body">Тип кузова</label><select class="sel" id="f-body" data-f="body"><option value="">Любой</option><option>Внедорожник</option><option>Кей-кар</option><option>Кроссовер</option><option>Минивэн</option><option>Седан</option><option>Универсал</option><option>Хэтчбек</option></select></div>
         <div class="fld"><label for="f-fuel">Топливо</label><select class="sel" id="f-fuel" data-f="fuel"><option value="">Любое</option><option>Бензин</option><option>Дизель</option></select></div>
@@ -109,10 +111,10 @@
         <div class="fld"><label for="f-price">Цена до</label><select class="sel" id="f-price" data-f="price"><option value="">Любая</option><option value="800000">800 000 ₽</option><option value="1000000">1 000 000 ₽</option><option value="1300000">1 300 000 ₽</option><option value="1600000">1 600 000 ₽</option><option value="2000000">2 000 000 ₽</option></select></div>
         <div class="fld"><label for="f-year">Год от</label><select class="sel" id="f-year" data-f="year"><option value="">Любой</option><option>2014</option><option>2016</option><option>2018</option><option>2020</option><option>2022</option></select></div>
         <div class="fld"><label for="f-km">Пробег до</label><select class="sel" id="f-km" data-f="km"><option value="">Любой</option><option value="60000">60 000 км</option><option value="100000">100 000 км</option><option value="130000">130 000 км</option></select></div>
-        <label class="tgl wide"><input type="checkbox" data-f="sold">Показать проданные</label>
         <div class="f-actions"><button class="btn b b-red btn-md" type="button" id="f-done">Показать авто</button></div>
       </form>
       <div class="cntbox"><p class="cnt" id="f-cnt" aria-live="polite"></p><button class="f-reset" id="f-reset" type="button" hidden>Сбросить фильтры</button></div>
+      <label class="tgl"><input type="checkbox" form="fbar" data-f="sold">Показать проданные</label>
       <div class="sortbox"><label for="f-sort">Сортировка</label><select class="sel" id="f-sort" data-sort><option value="fresh">Сначала новые</option><option value="cheap">Сначала дешевле</option><option value="dear">Сначала дороже</option><option value="year">Новее по году</option><option value="km">Меньше пробег</option></select></div>
     </div>
     <div class="grid-cars" id="list-cars"></div>
