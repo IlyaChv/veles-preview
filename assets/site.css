@@ -106,9 +106,7 @@ span.ya{text-decoration:none}
 .dir dl div{display:grid;gap:2px;border-bottom:1px solid var(--line);padding-bottom:8px}
 .dir dt{color:var(--dim)}
 .dir dd{margin:0;font-family:"Golos";font-weight:700}
-.dir .acts{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;gap:10px}
-.dir-more{margin-top:14px;font-size:15px}
-.dir .acts .btn.b{width:auto}
+.dir-more{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px}
 /* phones and tablets: the three countries are one swipe row, one card and the edge of the next */
 @media(max-width:899px){.dirs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:clamp(28px,4vw,48px) calc(-1 * var(--edge)) 0;padding:4px var(--edge) 12px;scroll-padding-left:var(--edge)}.dir{flex:0 0 min(82vw,360px);scroll-snap-align:start}}
 /* chips */
