@@ -81,10 +81,10 @@ span.ya{text-decoration:none}
 .hero-top .eyebrow{margin-bottom:0}
 @media(max-width:700px){.hero-inner{padding-top:100px}.hero-stats .wrap{grid-template-columns:1fr 1fr;gap:14px 16px}.hero-stats .stat b{font-size:24px}}
 @media(max-width:999px) and (min-width:701px){.hero-inner{padding-top:120px}.hero-car-wrap{width:min(88vw,760px)}}
-/* the brand element (the emblem, which the logobook lets resize and place freely) as a faint backdrop; the logo itself is not altered */
+/* brand logo as an outline watermark: the user's choice over the logobook's filled emblem */
 .hero-word{font-size:0;line-height:0;-webkit-text-stroke:0;width:104vw}
 .hero-word svg{display:block;width:100%;height:auto}
-.hero-word path{fill:rgba(255,255,255,.045)}
+.hero-word path{fill:none;stroke:rgba(255,255,255,.09);stroke-width:1.5px;vector-effect:non-scaling-stroke}
 /* desktop: text column on the left, the car in its own area on the right */
 @media(min-width:1000px){
   .hero{--col:calc(min(100vw - 2 * clamp(20px,4vw,48px), 1264px) * .45);height:clamp(720px,100svh,1600px);display:flex;flex-direction:column;justify-content:center;padding:108px 0 clamp(100px,calc(72svh - 418px),380px)}
