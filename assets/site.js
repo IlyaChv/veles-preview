@@ -7,12 +7,13 @@ document.addEventListener('DOMContentLoaded', function () {
   function data(id) { var e = document.getElementById(id); return e ? JSON.parse(e.textContent) : null; }
 
   /* car pages: ?id= renders the chosen car from the embedded catalog data (runs before the gallery, cards and reviews are wired up) */
-  var cpm = $('#cp-main');
+  var cpm = $('#cp-main'), curId = cpm ? +cpm.getAttribute('data-id') : 0;
   if (cpm) (function () {
     var isNew = cpm.getAttribute('data-kind') === 'new', list = data(isNew ? 'd-newcars' : 'd-cars') || [];
     var id = +(new URLSearchParams(location.search).get('id') || 0);
     var c = list.filter(function (x) { return x.id === id; })[0];
-    if (!c || id === +cpm.getAttribute('data-id')) return;
+    if (!c || id === curId) return;
+    curId = id;
     var o = data('d-cpo'), v = VR.carView(c, null, o);
     cpm.innerHTML = VR.nbsp(v.main);
     document.title = v.title;
@@ -20,7 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var cur = $('.crumbs [aria-current]'); if (cur) cur.textContent = c.title;
     var lead = $('.pagehero .lead'); if (lead) lead.innerHTML = VR.nbsp(v.lead);
     var canon = $('link[rel=canonical]'); if (canon) canon.href = 'https://veles-auto-dv.ru/' + (isNew ? 'new_car_page/' : 'car_page/') + c.id;
-    $$('script[type="application/ld+json"]').forEach(function (s) { if (/"@type":"Car"/.test(s.textContent)) s.textContent = JSON.stringify(v.ld); });
+    $$('script[type="application/ld+json"]').forEach(function (s) { if (/"@type"\s*:\s*"Car"/.test(s.textContent)) s.textContent = JSON.stringify(v.ld); });
     var mb = $('#mbar [data-lead]');
     if (mb) { mb.textContent = v.mbar.label; mb.setAttribute('data-lead', v.mbar.lead); mb.setAttribute('data-sub', v.mbar.sub); mb.setAttribute('data-ctx', v.ctx); }
     var mtg = $('#mbar a[href*="t.me"]'); if (mtg) mtg.href = v.tgHref;
@@ -28,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('#sim-t').textContent = sim.title;
     $('#sim-list').innerHTML = VR.nbsp(sim.list.map(function (x) { return (isNew ? VR.newCarCard : VR.carCard)(x, { root: ROOT }); }).join('') + VR.tileAsk(c, isNew));
     var rv = data('d-reviews'), box = $('#cp-rv');
-    if (rv && box) { rv.forEach(function (r, i) { r._i = i; }); box.innerHTML = VR.nbsp(VR.pickReviews(rv, v.brand, 3).map(function (r) { return VR.reviewCard(r, { i: r._i }); }).join('')); }
+    if (rv && box) { box.innerHTML = VR.nbsp(VR.pickReviews(VR.indexed(rv), v.brand, 3).map(function (r) { return VR.reviewCard(r, { i: r._i }); }).join('')); }
   })();
 
   /* header */
@@ -45,15 +46,22 @@ document.addEventListener('DOMContentLoaded', function () {
   /* footer link lists: open columns on wide screens, two collapsed lists on phones (the footer is below the first screen, so closing them shifts nothing on screen) */
   var ftMq = matchMedia('(max-width:699px)');
   $$('.ft-acc').forEach(function (d) {
+    /* on wide screens the summary is only a column heading, so it leaves the tab order */
+    var sum = $('summary', d), tab = function () { if (ftMq.matches) sum.removeAttribute('tabindex'); else sum.tabIndex = -1; };
     if (ftMq.matches) d.open = false;
+    tab();
     d.addEventListener('toggle', function () { if (!ftMq.matches && !d.open) d.open = true; });
+    var onMq = function () { d.open = !ftMq.matches; tab(); };
+    /* MediaQueryList has no addEventListener before Safari 14 */
+    if (ftMq.addEventListener) ftMq.addEventListener('change', onMq); else ftMq.addListener(onMq);
   });
 
   /* lead dialog: title, subtitle and context come from the trigger */
   var dlg = $('#lead');
   var DEF_SUB = 'Пришлём расчёт с пошлиной, утильсбором и доставкой до вашего города.';
   function openLead(b) {
-    if (panel.classList.contains('open')) { panel.classList.remove('open'); document.body.style.overflow = ''; bg.setAttribute('aria-expanded', false); }
+    if (panel.classList.contains('open')) tp(false);
+    var f = $('form', dlg); if (f.hidden) { f.reset(); f.hidden = false; }
     $('#lead-t').textContent = b.getAttribute('data-lead') || 'Рассчитать стоимость авто';
     $('#lead-sub').textContent = b.getAttribute('data-sub') || DEF_SUB;
     var ctx = b.getAttribute('data-ctx'), box = $('#lead-ctx');
@@ -62,7 +70,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('#lead-credit').hidden = $('#lead-cond').hidden = kind !== 'credit';
     $('#lead-wish').hidden = !!ctx || kind === 'credit' || kind === 'call';
     $('#lead-btn').textContent = b.getAttribute('data-btn') || (kind === 'call' ? 'Жду звонка' : 'Получить расчёт');
-    var f = $('form', dlg); f.hidden = false; $('.ok', dlg).classList.remove('show');
+    $('.ok', dlg).classList.remove('show');
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
   document.addEventListener('click', function (e) {
@@ -75,7 +83,8 @@ document.addEventListener('DOMContentLoaded', function () {
   /* forms: validate, then show the local success state. Nothing is sent. */
   $$('form[data-form]').forEach(function (f) {
     f.addEventListener('submit', function (e) {
-      e.preventDefault(); if (!f.checkValidity()) { f.reportValidity(); return; }
+      e.preventDefault(); var st1 = f.hasAttribute('data-quiz') && $('[data-step="1"]', f); if (st1 && !st1.hidden) { $('[data-next]', f).click(); return; }
+      if (!f.checkValidity()) { f.reportValidity(); return; }
       f.hidden = true; var ok = f.parentNode.querySelector('.ok'); ok.classList.add('show'); if (ok.scrollIntoView && !f.closest('dialog')) ok.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
     });
   });
@@ -105,8 +114,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var b = e.target.closest && e.target.closest('.rv-more'); if (!b) return;
     var t = b.previousElementSibling, o = t.classList.toggle('clamp'); b.textContent = o ? 'Читать полностью' : 'Свернуть'; b.setAttribute('aria-expanded', !o);
   });
-  function chkClamp() { $$('.rv-text.clamp').forEach(function (t) { var b = t.nextElementSibling; if (b && b.classList.contains('rv-more')) b.hidden = !(t.scrollHeight > t.clientHeight + 1); }); }
-  chkClamp(); addEventListener('resize', chkClamp); addEventListener('load', chkClamp); if (document.fonts && document.fonts.ready) document.fonts.ready.then(chkClamp);
+  function chkClamp() { $$('.rv-text.clamp').map(function (t) { var b = t.nextElementSibling; return b && b.classList.contains('rv-more') ? [b, !(t.scrollHeight > t.clientHeight + 1)] : null; }).forEach(function (r) { if (r) r[0].hidden = r[1]; }); }
+  var clampRaf; chkClamp(); addEventListener('resize', function () { cancelAnimationFrame(clampRaf); clampRaf = requestAnimationFrame(chkClamp); }); addEventListener('load', chkClamp); if (document.fonts && document.fonts.ready) document.fonts.ready.then(chkClamp);
   if (window.Swiper && $('.rv-swiper')) { new Swiper('.rv-swiper', { slidesPerView: 'auto', spaceBetween: 18, navigation: { nextEl: '.rv-next', prevEl: '.rv-prev' }, keyboard: { enabled: true }, grabCursor: true, a11y: { prevSlideMessage: 'Предыдущие отзывы', nextSlideMessage: 'Следующие отзывы', firstSlideMessage: 'Это первый отзыв', lastSlideMessage: 'Это последний отзыв', slideLabelMessage: 'Отзыв {{index}} из {{slidesLength}}' } }); }
 
   /* sticky mobile bar */
@@ -122,7 +131,7 @@ document.addEventListener('DOMContentLoaded', function () {
     /* an iframe may not sit inside a button: a plain box with the button's classes takes its place */
     var w = document.createElement('div'); w.className = b.className; w.style.cursor = 'default'; w.appendChild(f); b.replaceWith(w); f.focus(); }, { once: true }); });
   /* map: load on click */
-  $$('[data-map]').forEach(function (b) { b.addEventListener('click', function () { var box = b.closest('.mapbox'), f = document.createElement('iframe'); f.src = b.getAttribute('data-map'); f.title = 'Карта: офис Veles Auto'; f.loading = 'lazy'; box.appendChild(f); }); });
+  $$('[data-map]').forEach(function (b) { b.addEventListener('click', function () { var box = b.closest('.mapbox'), f = document.createElement('iframe'); f.src = b.getAttribute('data-map'); f.title = 'Карта: офис Veles Auto'; f.loading = 'lazy'; box.appendChild(f); b.hidden = true; }, { once: true }); });
 
   /* lightbox: any [data-lb=group][data-full] */
   var lb = $('#lb');
@@ -143,7 +152,7 @@ document.addEventListener('DOMContentLoaded', function () {
   /* car page gallery: thumbs switch the main photo */
   $$('[data-gal]').forEach(function (g) {
     var main = $('.gal-main', g), mi = $('img', main), cnt = $('.gal-count', g), th = $$('.gal-thumbs button[data-i]', g);
-    th.forEach(function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-i'); mi.src = b.getAttribute('data-src'); main.setAttribute('data-lb-start', i); th.forEach(function (x) { x.classList.toggle('on', x === b); }); if (cnt) cnt.textContent = (i + 1) + ' / ' + cnt.getAttribute('data-total'); }); });
+    th.forEach(function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-i'); mi.src = b.getAttribute('data-src'); main.setAttribute('data-lb-start', i); th.forEach(function (x) { x.classList.toggle('on', x === b); if (x === b) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); }); if (cnt) cnt.textContent = (i + 1) + ' / ' + cnt.getAttribute('data-total'); }); });
   });
 
   /* popups: a corner car card and the giveaway modal. Their data is fetched when the timer fires. ?demo shows both at once, ignores storage and does not write to it. */
@@ -152,13 +161,13 @@ document.addEventListener('DOMContentLoaded', function () {
     var mode = document.body.getAttribute('data-popups'), card = $('#corner'), gv = $('#gv');
     if (mode === 'off' || !card || !gv) return;
     var demo = /[?&]demo(?:[=&]|$)/.test(location.search), loaded;
-    var load = function () { return loaded || (loaded = fetch(document.body.getAttribute('data-popups-json') || ROOT + 'assets/popups.json').then(function (r) { return r.json(); })); };
+    var load = function () { return loaded || (loaded = fetch(document.body.getAttribute('data-popups-json') || ROOT + 'assets/popups.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })); };
+    var seen = function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, mark = function (k) { try { sessionStorage.setItem(k, '1'); } catch (e) {} };
     var busy = function () { return !!$('dialog[open]') || panel.classList.contains('open'); };
     function showCard() {
-      if (!demo && sessionStorage.getItem(KEY_CARD)) return;
+      if (!demo && seen(KEY_CARD)) return;
       load().then(function (d) {
-        if (busy()) return;
-        var cp = $('#cp-main'), cur = cp && cp.getAttribute('data-kind') !== 'new' ? +(new URLSearchParams(location.search).get('id') || cp.getAttribute('data-id')) : 0;
+        var cur = cpm && cpm.getAttribute('data-kind') !== 'new' ? curId : 0;
         var list = d.cars.filter(function (c) { return c.id !== cur; }), tries = 0;
         /* the card shows only a car whose photo loads: up to 3 draws, then no card */
         (function next() {
@@ -166,33 +175,33 @@ document.addEventListener('DOMContentLoaded', function () {
           var c = list.splice(Math.floor(Math.random() * list.length), 1)[0], im = new Image();
           im.onerror = next;
           im.onload = function () {
-            card.innerHTML = VR.nbsp('<a class="car" href="' + ROOT + 'car_page/?id=' + c.id + '"><div class="car-img"><img src="' + VR.esc(c.photo) + '" alt="' + VR.esc(c.title + ', ' + c.year + ' год') + '" width="340" height="210"></div>' +
-              '<div class="car-b"><small>' + (c.sale || 'Авто в наличии') + '</small><h3>' + VR.esc(c.title) + ', ' + c.year + '</h3><p class="m">' + [VR.liters(c.engine), c.fuel.toLowerCase(), VR.num(c.km) + VR.NB + 'км'].join(VR.NB + '· ') + '</p>' +
-              '<p class="p">' + VR.rub(c.price) + (c.old ? ' <s class="was">' + VR.rub(c.old) + '</s>' : '') + '</p><p class="cr">В кредит от ' + VR.rub(c.credit) + '/мес</p></div></a><button class="x" type="button" aria-label="Закрыть">×</button>');
+            /* ?demo shows the card together with the giveaway modal, so an open dialog does not hold it back there */
+            if (!demo && busy()) return;
+            card.innerHTML = VR.nbsp(VR.cornerCard(c, ROOT) + '<button class="x" type="button" aria-label="Закрыть">×</button>');
             card.hidden = false;
-            $('.x', card).addEventListener('click', function () { card.hidden = true; if (!demo) sessionStorage.setItem(KEY_CARD, '1'); });
+            $('.x', card).addEventListener('click', function () { card.hidden = true; if (!demo) mark(KEY_CARD); });
           };
           im.src = c.photo;
         })();
-      });
+      }).catch(function () {});
     }
     function showGv() {
-      if (mode === 'card' || (!demo && sessionStorage.getItem(KEY_GV))) return;
+      if (mode === 'card' || (!demo && seen(KEY_GV))) return;
       load().then(function (d) {
-        var g = d.gv, btn = '<div class="row"><a class="btn b b-red btn-md" href="' + ROOT + g.href + '">' + g.btn + '</a></div>';
+        var g = d.gv, btn = '<div class="row"><a class="btn b b-red btn-md" href="' + VR.esc(ROOT + g.href) + '">' + VR.esc(g.btn) + '</a></div>';
         /* the banner when it loads (its alt repeats the words on the banner), else the giveaway facts as text */
         var open = function (pic) {
           if (busy()) return;
           gv.classList.toggle('pic', !!pic);
           $('#gv-body').innerHTML = pic ? '<img id="gv-t" src="' + VR.esc(pic) + '" alt="' + VR.esc(g.img.alt) + '">' + btn
-            : VR.nbsp('<h3 id="gv-t">' + g.title + '</h3><ul class="gv-l">' + g.lines.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>' + btn);
-          if (!demo) sessionStorage.setItem(KEY_GV, '1');
+            : VR.nbsp('<h3 id="gv-t">' + VR.esc(g.title) + '</h3><ul class="gv-l">' + g.lines.map(function (l) { return '<li>' + VR.esc(l) + '</li>'; }).join('') + '</ul>' + btn);
+          if (!demo) mark(KEY_GV);
           gv.showModal();
         };
         var src = g.img && (window.matchMedia('(max-width:700px)').matches ? g.img.m : g.img.d), im = new Image();
         if (!src) return open();
         im.onload = function () { open(src); }; im.onerror = function () { open(); }; im.src = src;
-      });
+      }).catch(function () {});
     }
     setTimeout(showCard, demo ? 0 : CARD_DELAY);
     setTimeout(showGv, demo ? 0 : GV_DELAY);
@@ -210,7 +219,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var s = state(); if (resetPage) shown = o.page;
       var list = items.filter(function (it) { return o.match(it, s); });
       var cmp = o.sorts[sort.value]; if (cmp) list = list.slice().sort(cmp);
-      box.innerHTML = VR.nbsp(list.slice(0, shown).map(o.card).join('') + (list.length && o.tail && shown >= list.length ? o.tail : ''));
+      box.innerHTML = VR.nbsp(VR.listHtml(list, shown, o.card, o.tail));
       $('#f-empty').hidden = list.length > 0; box.hidden = !list.length;
       var n = active(s);
       cnt.textContent = o.count(list.length, Math.min(shown, list.length), n);
@@ -218,7 +227,7 @@ document.addEventListener('DOMContentLoaded', function () {
       reset.hidden = !n; if (open) { $('span', open).textContent = n ? String(n) : ''; open.setAttribute('aria-label', n ? 'Фильтры, выбрано: ' + n : 'Фильтры'); }
       scrub(box); chkClamp();
     }
-    bar.addEventListener('input', function () { draw(true); }); bar.addEventListener('change', function () { draw(true); });
+    bar.addEventListener('input', function (e) { if (e.target.tagName === 'SELECT' || e.target.type === 'checkbox') return; draw(true); }); bar.addEventListener('change', function () { draw(true); });
     /* a control of the bar that stands outside the form (form="fbar") sends its events past it */
     $$('[data-f]').filter(function (el) { return !bar.contains(el); }).forEach(function (el) { el.addEventListener('change', function () { draw(true); }); });
     bar.addEventListener('submit', function (e) { e.preventDefault(); });
@@ -228,56 +237,48 @@ document.addEventListener('DOMContentLoaded', function () {
     reset.addEventListener('click', clear); $$('[data-f-reset]').forEach(function (b) { b.addEventListener('click', clear); });
     if (open) { open.addEventListener('click', function () { var on = bar.classList.toggle('open'); open.setAttribute('aria-expanded', on); }); var done = $('#f-done'); if (done) done.addEventListener('click', function () { bar.classList.remove('open'); open.setAttribute('aria-expanded', false); box.scrollIntoView({ block: 'start', behavior: 'auto' }); }); }
     draw(true);
-    return { draw: draw };
   }
-  var byNum = function (k, d) { return function (a, b) { return (a[k] - b[k]) * d; }; };
-  /* «Показано …»: N is what is on screen; «из M» while «Показать ещё» has more; «по фильтру» only when a filter is on */
-  var shownTxt = function (nom, gen) {
-    return function (total, shown, act) {
-      if (!total) return 'Ничего не найдено';
-      var tail = shown < total ? shown + ' из ' + total + ' ' + (total % 10 === 1 && total % 100 !== 11 ? gen[0] : gen[1]) : total + ' ' + VR.plural(total, nom[0], nom[1], nom[2]);
-      return (act ? 'Показано по фильтру: ' : shown < total ? 'Показано ' : VR.plural(total, 'Показан ', 'Показано ', 'Показано ')) + tail;
-    };
-  };
+  var byNum = VR.byNum;
   var cars = data('d-cars');
   if (cars && $('#list-cars')) listApp({
-    box: '#list-cars', items: cars, page: 12, card: function (c) { return VR.carCard(c, { root: ROOT }); },
-    count: shownTxt(['автомобиль', 'автомобиля', 'автомобилей'], ['автомобиля', 'автомобилей']),
+    box: '#list-cars', items: cars, page: VR.PAGE, card: function (c) { return VR.carCard(c, { root: ROOT }); },
+    count: VR.carsShown,
     match: function (c, s) {
-      return (s.sold || !c.sold) && (!s.brand || c.title.split(' ')[0] === s.brand) && (!s.body || c.body === s.body) && (!s.fuel || c.fuel === s.fuel) && (!s.drive || c.drive === s.drive) &&
+      return (s.sold || !c.sold) && (!s.brand || VR.brandOf(c) === s.brand) && (!s.body || c.body === s.body) && (!s.fuel || c.fuel === s.fuel) && (!s.drive || c.drive === s.drive) &&
         (!s.loc || c.loc === s.loc) && (!s.price || c.price <= +s.price) && (!s.year || c.year >= +s.year) && (!s.km || c.km <= +s.km);
     },
-    sorts: { cheap: byNum('price', 1), dear: byNum('price', -1), year: byNum('year', -1), km: byNum('km', 1), fresh: byNum('id', -1) },
-    tail: '<div class="tile-ask"><h3>Не нашли нужную машину?</h3><p>Подберём на аукционах Японии, в Корее или Китае под ваш бюджет.</p><button class="btn b b-red btn-md" type="button" data-lead="Подобрать авто под заказ">Подобрать под заказ</button></div>'
+    sorts: { cheap: byNum('price', 1), dear: byNum('price', -1), year: byNum('year', -1), km: byNum('km', 1), fresh: VR.byIdDesc },
+    tail: VR.TAIL.cars
   });
   var ncars = data('d-newcars');
   if (ncars && $('#list-new')) listApp({
-    box: '#list-new', items: ncars, page: 12, card: function (c) { return VR.newCarCard(c, { root: ROOT }); },
-    count: shownTxt(['автомобиль', 'автомобиля', 'автомобилей'], ['автомобиля', 'автомобилей']),
-    match: function (c, s) { return (!s.brand || c.title.split(' ')[0] === s.brand) && (!s.price || c.price <= +s.price) && (!s.hp || (c.hp && (s.hp === 'lo' ? c.hp <= 160 : c.hp > 160))) && (!s.year || c.year >= +s.year); },
-    sorts: { cheap: byNum('price', 1), dear: byNum('price', -1), year: byNum('year', -1), fresh: byNum('id', -1) },
-    tail: '<div class="tile-ask"><h3>Нужна другая модель или комплектация?</h3><p>Соберём автомобиль под заказ: цвет, салон, опции.</p><button class="btn b b-red btn-md" type="button" data-lead="Новый авто под заказ">Собрать под заказ</button></div>'
+    box: '#list-new', items: ncars, page: VR.PAGE, card: function (c) { return VR.newCarCard(c, { root: ROOT }); },
+    count: VR.carsShown,
+    match: function (c, s) { return (!s.brand || VR.brandOf(c) === s.brand) && (!s.price || c.price <= +s.price) && (!s.hp || (c.hp && (s.hp === 'lo' ? c.hp <= VR.HP_LIMIT : c.hp > VR.HP_LIMIT))) && (!s.year || c.year >= +s.year); },
+    sorts: { cheap: byNum('price', 1), dear: byNum('price', -1), year: byNum('year', -1), fresh: VR.byIdDesc },
+    tail: VR.TAIL.newcars
   });
   var cls = data('d-clients');
   if (cls && $('#list-cl')) listApp({
-    box: '#list-cl', items: cls, page: 12, card: VR.clientCard,
-    count: shownTxt(['автомобиль', 'автомобиля', 'автомобилей'], ['автомобиля', 'автомобилей']),
+    box: '#list-cl', items: cls, page: VR.PAGE, card: function (x) { return VR.clientCard(x); },
+    count: VR.carsShown,
     match: function (c, s) { var p = (s.price || '').split('-'); return (!s.brand || c.brand === s.brand) && (!s.price || (c.price >= +p[0] && c.price <= +p[1])) && (!s.place || c.place.toLowerCase().indexOf(s.place.toLowerCase()) >= 0); },
     sorts: { fresh: null, cheap: byNum('price', 1), dear: byNum('price', -1), year: byNum('year', -1) }
   });
   var rvs = data('d-reviews');
   if (rvs && $('#list-rv')) {
     var gal = $('#rv-gal'), withPh = $('[data-f=photo]');
-    rvs.forEach(function (r, i) { r._i = i; });
+    rvs = VR.indexed(rvs);
+    var rvMatch = function (r, s) { return (!s.platform || r.source === s.platform) && (!s.brand || r.brand === s.brand) && (!s.photo || r.photos.length > 0); };
     listApp({
-      box: '#list-rv', items: rvs, page: 9, card: function (r) { return VR.reviewCard(r, { i: r._i, find: true }); },
-      count: shownTxt(['отзыв', 'отзыва', 'отзывов'], ['отзыва', 'отзывов']),
-      match: function (r, s) { return (!s.platform || r.source === s.platform) && (!s.brand || r.brand === s.brand) && (!s.photo || r.photos.length > 0); },
-      sorts: { best: null, fresh: function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; } }
+      box: '#list-rv', items: rvs, page: VR.RV_PAGE, card: function (r) { return VR.reviewCard(r, { i: r._i, find: true }); },
+      count: VR.rvShown,
+      match: rvMatch,
+      sorts: { best: null, fresh: VR.byDateDesc }
     });
     var drawGal = function () {
       var b = $('[data-f=brand]').value, pf = $('[data-f=platform]').value; gal.hidden = !withPh.checked; if (gal.hidden) { gal.innerHTML = ''; return; }
-      gal.innerHTML = rvs.filter(function (r) { return (!b || r.brand === b) && (!pf || r.source === pf); }).map(function (r) { return r.photos.map(function (p) { return '<button type="button" data-lb="rv-gal" data-full="' + VR.esc(p) + '" data-cap="' + VR.esc(r.author + (r.car ? ' · ' + r.car : '')) + '" aria-label="Открыть фото"><img src="' + VR.esc(p) + '" alt="Фото из отзыва, автор ' + VR.esc(r.author) + '" loading="lazy"></button>'; }).join(''); }).join('');
+      gal.innerHTML = rvs.filter(function (r) { return rvMatch(r, { brand: b, platform: pf }); }).map(function (r) { return r.photos.map(function (p) { return '<button type="button" data-lb="rv-gal" data-full="' + VR.esc(p) + '" data-cap="' + VR.esc(r.author + (r.car ? ' · ' + r.car : '')) + '" aria-label="Открыть фото"><img src="' + VR.esc(p) + '" alt="Фото из отзыва, автор ' + VR.esc(r.author) + '" loading="lazy"></button>'; }).join(''); }).join('');
     };
     $('#fbar').addEventListener('change', drawGal); $('#fbar').addEventListener('reset', function () { setTimeout(drawGal, 0); }); drawGal();
     /* platform and brand chips drive the hidden selects; a form reset (the reset buttons) puts them back */
@@ -290,13 +291,14 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* motion */
+  (function () {
   if (!window.gsap || !window.ScrollTrigger || reduce) return;
   gsap.registerPlugin(ScrollTrigger);
   function split(node) {
     [].slice.call(node.childNodes).forEach(function (n) {
       if (n.nodeType === 3) {
-        var fr = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(function (t) {
-          if (!t) return; if (/^\s+$/.test(t)) { fr.appendChild(document.createTextNode(' ')); }
+        var fr = document.createDocumentFragment(); n.textContent.split(/([ \t\n\r]+)/).forEach(function (t) {
+          if (!t) return; if (/^[ \t\n\r]+$/.test(t)) { fr.appendChild(document.createTextNode(' ')); }
           else { var w = document.createElement('span'); w.className = 'w'; var i = document.createElement('span'); i.className = 'wi'; i.textContent = t; w.appendChild(i); fr.appendChild(w); }
         }); n.replaceWith(fr);
       } else if (n.nodeType === 1 && n.tagName !== 'BR') split(n);
@@ -309,4 +311,5 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   $$('.rv').forEach(function (el) { gsap.from(el, { opacity: 0, duration: .4, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } }); });
   addEventListener('load', function () { ScrollTrigger.refresh(); });
+  })();
 });

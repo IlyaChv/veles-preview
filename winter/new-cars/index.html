@@ -2,7 +2,6 @@
 <html lang="ru">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<!-- Standard <head> stack for every Veles concept. Copy verbatim; do not add other CSS/JS frameworks. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- brand fonts used on the first screen: fetched before the CDN styles, so the text does not reflow when they swap in (CLS) -->
@@ -13,26 +12,9 @@
 <link rel="preload" href="/veles-preview/ext/itome/css/fonts/MuseoSansCyrl-500.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Basecoat 1.3.0 precompiled (shadcn look, Tailwind 4.3 inside) -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.3.0/dist/basecoat-nova.cdn.min.css">
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.3.0/dist/js/all.min.js" defer></script>
-<!-- Tailwind 4 browser build: compiles any utility class used on the page -->
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
-<style type="text/tailwindcss">
-  @theme {
-    --color-brand: #DE2F39;
-    --color-ink: #212121;
-    --color-body: #6a6a6a;
-    --color-mist: #eeeeee;
-    --font-title: "Golos", system-ui, sans-serif;
-    --font-text: "MuseoSansCyrl", system-ui, sans-serif;
-  }
-</style>
 <!-- Brand layer (fonts + tokens) must load after Basecoat -->
 <link rel="stylesheet" href="../../assets/veles-base.css">
 <!-- Animation + sliders -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
-<script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
 
 <link rel="icon" href="/veles-preview/ext/itome/favicon/favicon.ico">
 <title>Новые авто из Китая — каталог и цены под ключ | Veles Auto</title>
@@ -58,13 +40,13 @@
 <header class="hdr" id="hdr">
   <div class="hdr-top"><div class="wrap">
     <a class="gv" href="../rozigrish-2026/">Розыгрыш 2 автомобилей и призов на 1 млн ₽</a>
-    <nav class="top-links" aria-label="Дополнительная навигация"><a href="../sale/">Распродажа</a><a href="../reviews/">Отзывы</a><a href="../clients/">Наши клиенты</a><a href="../contacts/">Контакты</a></nav>
+    <nav class="top-links" aria-label="Дополнительная навигация"><a href="../sale/">Новогодняя распродажа</a><a href="../reviews/">Отзывы</a><a href="../clients/">Наши клиенты</a><a href="../contacts/">Контакты</a></nav>
     <a class="ph-top" href="tel:+79240078051">+7 (924) 007-80-51</a>
     <div class="soc"><a href="https://t.me/VelesAutoDV_salecar" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a><a href="https://max.ru/veles_auto" target="_blank" rel="noopener" aria-label="MAX"><img src="/veles-preview/ext/itome/img/max-messenger-icon.png" alt="" width="20" height="20"></a><a href="https://vk.com/veles.auto" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg aria-hidden="true"><use href="#i-vk"/></svg></a><a href="https://www.youtube.com/channel/UChyQ2KL_CKnhDGA10yao7fg" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-yt"/></svg></a></div>
   </div></div>
   <div class="hdr-main"><div class="wrap">
-    <a class="logo" href="../" aria-label="Veles Auto — на главную"><img src="/veles-preview/ext/itome/img/header-logo.svg" alt="Veles Auto" width="126" height="34"></a>
-    <nav class="nav" aria-label="Основная навигация"><a href="../new-cars/" aria-current="page">Новые из Китая</a><a href="https://catalog.veles-auto-dv.ru" target="_blank" rel="noopener">Аукционы<span class="ext" aria-hidden="true">↗</span></a><a href="../work_scheme/">Схема работы</a><a href="../company/">О компании</a></nav>
+    <a class="logo" href="../" aria-label="Veles Auto — на главную"><picture><source media="(max-width:479px)" srcset="../../assets/veles-wordmark.svg" width="1050" height="116"><img src="/veles-preview/ext/itome/img/header-logo.svg" alt="Veles Auto" width="126" height="34"></picture></a>
+    <nav class="nav" aria-label="Основная навигация"><a href="../new-cars/" aria-current="page">Новые из Китая</a><a href="https://catalog.veles-auto-dv.ru/auktsiony-moto/" target="_blank" rel="noopener">Мото<span class="ext" aria-hidden="true">↗</span></a><a href="https://catalog.veles-auto-dv.ru" target="_blank" rel="noopener">Аукционы<span class="ext" aria-hidden="true">↗</span></a><a href="../work_scheme/">Схема работы</a><a href="../company/">О компании</a></nav>
     <a class="ph" href="tel:+79240078051">+7 (924) 007-80-51</a>
     <a class="btn b b-line sm hdr-cat" href="../catalog/">Авто в наличии</a>
     <a class="burger ph-ico" href="tel:+79240078051" aria-label="Позвонить: +7 (924) 007-80-51"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
@@ -75,12 +57,12 @@
 </header>
 <div class="panel" id="panel" role="dialog" aria-label="Меню" aria-modal="true">
   <div class="panel-head">
-    <a class="logo" href="../"><img src="/veles-preview/ext/itome/img/header-logo.svg" alt="Veles Auto" width="126" height="34"></a>
+    <a class="logo" href="../"><picture><source media="(max-width:479px)" srcset="../../assets/veles-wordmark.svg" width="1050" height="116"><img src="/veles-preview/ext/itome/img/header-logo.svg" alt="Veles Auto" width="126" height="34"></picture></a>
     <button class="burger" id="burger-x" type="button" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   </div>
   <a class="gv" href="../rozigrish-2026/">Розыгрыш 2 автомобилей и призов на 1 млн ₽</a>
   <p class="grp">Каталог и подбор</p>
-  <nav aria-label="Каталог и подбор"><a href="../sale/">Распродажа</a><a href="../catalog/">Авто в наличии</a><a href="../new-cars/">Новые из Китая</a><a href="https://catalog.veles-auto-dv.ru" target="_blank" rel="noopener">Аукционы авто<small>Япония, Корея, Китай ↗</small></a><a href="https://catalog.veles-auto-dv.ru/auktsiony-moto/" target="_blank" rel="noopener">Мото<small>Аукционы Японии ↗</small></a></nav>
+  <nav aria-label="Каталог и подбор"><a href="../sale/">Новогодняя распродажа</a><a href="../catalog/">Авто в наличии</a><a href="../new-cars/">Новые из Китая</a><a href="https://catalog.veles-auto-dv.ru" target="_blank" rel="noopener">Аукционы авто<small>Япония, Корея, Китай ↗</small></a><a href="https://catalog.veles-auto-dv.ru/auktsiony-moto/" target="_blank" rel="noopener">Мото<small>Аукционы Японии ↗</small></a></nav>
   <p class="grp">О компании</p>
   <nav aria-label="О компании"><a href="../work_scheme/">Схема работы</a><a href="../reviews/">Отзывы</a><a href="../clients/">Наши клиенты</a><a href="../company/">О компании</a><a href="../contacts/">Контакты</a></nav>
   <div class="btns">
@@ -98,7 +80,6 @@
   <p class="lead">Новые автомобили напрямую с заводов: пробег 0 км, левый руль. Цена — со всеми расходами до Владивостока.</p>
   <div class="ph-facts"><span><b>25</b>автомобилей в каталоге</span><span><b>от 1 317 000 ₽</b>цена со&nbsp;всеми расходами до&nbsp;Владивостока</span></div>
 </div></section>
-
 <section class="sec-s light" aria-label="Каталог новых автомобилей">
   <div class="wrap">
     <div class="fwrap">
@@ -158,7 +139,7 @@
       </div>
       <details class="ft-acc" open>
         <summary>Авто и услуги</summary>
-        <ul><li><a href="../sale/">Распродажа</a></li><li><a href="../catalog/">Авто в наличии</a></li><li><a href="../new-cars/">Новые из Китая</a></li><li><a href="https://catalog.veles-auto-dv.ru" target="_blank" rel="noopener">Аукционы и статистика ↗</a></li><li><a href="https://catalog.veles-auto-dv.ru/calculator/" target="_blank" rel="noopener">Калькулятор ↗</a></li><li><a href="https://catalog.veles-auto-dv.ru/auktsiony-moto/" target="_blank" rel="noopener">Мото ↗</a></li><li><a href="../rozigrish-2026/">Розыгрыш 2026</a></li></ul>
+        <ul><li><a href="../sale/">Новогодняя распродажа</a></li><li><a href="../catalog/">Авто в наличии</a></li><li><a href="../new-cars/">Новые из Китая</a></li><li><a href="https://catalog.veles-auto-dv.ru" target="_blank" rel="noopener">Аукционы и статистика ↗</a></li><li><a href="https://catalog.veles-auto-dv.ru/calculator/" target="_blank" rel="noopener">Калькулятор ↗</a></li><li><a href="https://catalog.veles-auto-dv.ru/auktsiony-moto/" target="_blank" rel="noopener">Мото ↗</a></li><li><a href="../rozigrish-2026/">Розыгрыш 2026</a></li></ul>
       </details>
       <details class="ft-acc" open>
         <summary>Компания</summary>

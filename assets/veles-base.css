@@ -1,5 +1,6 @@
 /* Shared brand layer for Veles redesign concepts.
-   Fonts are served from the live theme folder; brand colors are locked (no new hues). */
+   Fonts are served from the live theme folder; brand colors are locked (no new hues);
+   the Basecoat tokens --border, --input and --destructive are the only values outside the brand list. */
 @font-face { font-family: "Golos"; src: url(/veles-preview/ext/itome/css/fonts/Golos-300.woff2) format("woff2"); font-weight: 300; font-display: swap; }
 @font-face { font-family: "Golos"; src: url(/veles-preview/ext/itome/css/fonts/Golos-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Golos"; src: url(/veles-preview/ext/itome/css/fonts/Golos-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
@@ -10,9 +11,9 @@
 @font-face { font-family: "MuseoSansCyrl"; src: url(/veles-preview/ext/itome/css/fonts/MuseoSansCyrl-900.woff2) format("woff2"); font-weight: 900; font-display: swap; }
 
 :root {
-  /* Brand (from themes/itome/assets/scss/_includes/_globals.scss) */
-  --veles-red: #DE2F39;
-  --veles-black: #212121;
+  /* Brand: red and black from the logobook (Red, Eerie Black); text grey and light grey from themes/itome/assets/scss/_includes/_globals.scss */
+  --veles-red: #FF0000;
+  --veles-black: #161616;
   --veles-text: #6a6a6a;
   --veles-grey: #eeeeee;
   --veles-white: #ffffff;
@@ -36,4 +37,4 @@
 }
 
 html, body { font-family: "MuseoSansCyrl", system-ui, sans-serif; color: var(--veles-black); background: var(--veles-white); }
-h1, h2, h3, h4, .font-title { font-family: "Golos", system-ui, sans-serif; }
+h1, h2, h3, h4 { font-family: "Golos", system-ui, sans-serif; }
