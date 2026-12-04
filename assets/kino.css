@@ -20,6 +20,8 @@ a{color:inherit}
 .h2 em,.h1 em{font-style:normal;color:var(--red)}
 .eyebrow{font-family:var(--font-head);font-weight:500;font-size:15px;color:var(--dim);display:flex;align-items:center;gap:12px;margin-bottom:24px}
 .eyebrow:before{content:"";width:36px;height:2px;background:var(--red)}
+.red .eyebrow{color:#fff}
+.red .eyebrow:before{background:#fff}
 .light .eyebrow,.mist .eyebrow{color:rgba(22,22,22,.72)}
 .lead{font-size:clamp(17px,1.5vw,21px);max-width:60ch;margin-top:24px}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
@@ -63,7 +65,7 @@ a{color:inherit}
 .hdr-btns{display:none;gap:10px}
 .burger{flex-shrink:0;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
 .burger svg{width:22px;height:22px}
-@media(min-width:1280px){.hdr-top{display:block}.nav{display:flex}.hdr-btns{display:flex}.burger{display:none}.ph{display:none}.hdr-top .wrap{gap:20px}.hdr-main .wrap{gap:14px}.logo img{height:28px}.nav{gap:clamp(10px,1.1vw,18px);font-size:14px}.hdr-btns .btn.sm,.btn.b.hdr-cat{padding:10px 16px}}
+@media(min-width:1280px){.hdr-top{display:block}.nav{display:flex}.hdr-btns{display:flex}.burger{display:none}.ph{display:none}.hdr-top .wrap{gap:20px}.hdr-main .wrap{gap:14px}.logo img{height:34px}.nav{gap:clamp(10px,1.1vw,18px);font-size:14px}.hdr-btns .btn.sm,.btn.b.hdr-cat{padding:10px 16px}}
 .panel{position:fixed;inset:0;z-index:60;background:var(--ink);padding:20px var(--gutter) 40px;overflow-y:auto;transform:translateY(-100%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
 .panel.open{transform:none;visibility:visible;transition:transform .4s var(--ease)}
 .panel-head{display:flex;justify-content:space-between;align-items:center;height:52px;margin-bottom:24px}
@@ -103,6 +105,10 @@ a{color:inherit}
 .arr:hover{background:var(--red);border-color:var(--red)}
 .arr svg{width:22px;height:22px}
 .scroller{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--gutter) 28px;scrollbar-width:thin;scrollbar-color:var(--red) transparent;padding-left:var(--edge);scroll-padding-left:var(--edge)}
+/* site.js adds .sb-on together with the .sbar indicator, so without JS the strips keep the native scrollbar */
+.sb-on{scrollbar-width:none}.sb-on::-webkit-scrollbar{display:none}
+.sbar{position:relative;width:min(200px,40vw);height:2px;background:rgba(255,255,255,.16)}
+.sbar i{position:absolute;left:0;top:0;width:48px;height:100%;background:var(--red)}
 .car{flex:0 0 min(80vw,360px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:border-color .2s var(--ease)}
 .car:hover{border-color:var(--red)}
 .car-img{position:relative;aspect-ratio:34/21;background:var(--ink);overflow:hidden}

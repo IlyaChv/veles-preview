@@ -124,7 +124,6 @@
     return '<article class="rvc">' + ph + rvMark(r) + rvBody(r, r.car && o.find ? '<p class="rv-find"><button class="link back" type="button" data-lead="Найти похожую" data-ctx="' + esc(r.car) + '" data-sub="Подберём такую же модель и посчитаем цену на сегодня.">Найти похожую машину</button></p>' : '') + '</article>';
   }
   /* car pages: one view for the build (default car with its detail record) and the browser (?id= from the catalog data) */
-  function tbd(t) { return '<span class="tbd">' + t + '</span>'; }
   function photoSize(u, s) { return String(u).replace('_340_210_', s); }
   function dl(l) { return l.filter(function (x) { return x[1] != null && x[1] !== ''; }).map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join(''); }
   function gallery(ph, alt, g) {
@@ -152,7 +151,7 @@
     var tagList = isNew ? ['Новый автомобиль', 'Китай · левый руль'] : [sold ? 'Продано' : c.loc === 'rf' ? 'В наличии в России' : 'В наличии · стоянка в Японии'].concat(shownTags(c.tags));
     var meta = isNew ? [c.year, esc(c.trim), liters(c.engine), driveText(c), 'пробег ' + km]
       : [c.year, km, c.grade ? 'оценка ' + esc(c.grade) : '', liters(c.engine), esc(d.trans), driveText(c)];
-    var hpNote = hp ? '<p class="hp-note"><b>' + hpText(hp) + '</b><span>' + (hp <= HP_LIMIT ? 'До ' + HP_LIMIT + ' л.с.: при ввозе для себя действует льготная ставка утильсбора.' : 'Свыше ' + HP_LIMIT + ' л.с.: льготная ставка утильсбора не действует.' + (isNew ? ' ' + tbd('как утильсбор учтён в цене — уточняется') : '')) + '</span></p>' : '';
+    var hpNote = hp ? '<p class="hp-note"><b>' + hpText(hp) + '</b><span>' + (hp <= HP_LIMIT ? 'До ' + HP_LIMIT + ' л.с.: при ввозе для себя действует льготная ставка утильсбора.' : 'Свыше ' + HP_LIMIT + ' л.с.: льготная ставка утильсбора не действует.') + '</span></p>' : '';
     var calc = sold ? { lead: 'Привезти такой же', sub: 'Подберём такую же машину на аукционе и посчитаем цену на сегодня.', btn: 'Привезти такой же' } : { lead: 'Рассчитать до моего города', sub: 'Назовите город: посчитаем доставку и итоговую сумму.', btn: 'Рассчитать до моего города' };
     var cAttr = ' data-ctx="' + esc(ctx) + '"';
     var side = '<aside class="cp-side"><div class="pcard">' +
@@ -163,20 +162,17 @@
       '<p class="pdate">' + (sold ? 'Автомобиль продан. Такой же привезём под заказ.' : 'Цена во Владивостоке по актуальному курсу') + '</p>' + hpNote +
       '<details class="brk"><summary>Из чего складывается цена</summary>' +
       '<p class="brk-inc">В цену входят автомобиль, доставка до Владивостока, таможенная пошлина, утильсбор, оформление СБКТС и ЭПТС и комиссия компании.</p>' +
-      '<table><tbody><tr class="sum"><td>Итого во Владивостоке</td><td>' + rub(c.price) + '</td></tr><tr><td>Доставка в ваш город</td><td>считаем отдельно</td></tr></tbody></table>' +
-      '<p class="fnote" style="margin:8px 0 4px">' + tbd('расчёт по каждой строке присылает менеджер') + '</p></details>' +
+      '<table><tbody><tr class="sum"><td>Итого во Владивостоке</td><td>' + rub(c.price) + '</td></tr><tr><td>Доставка в ваш город</td><td>считаем отдельно</td></tr></tbody></table></details>' +
       '<div class="acts"><button class="btn b b-red btn-lg" type="button" data-lead="' + calc.lead + '"' + cAttr + ' data-sub="' + calc.sub + '">' + calc.btn + '</button>' +
       (sold ? '' : '<button class="btn b b-line btn-md" type="button" data-lead="Купить в кредит" data-kind="credit"' + cAttr + ' data-sub="Кредитный специалист расскажет об условиях и посчитает платёж." data-btn="Узнать условия">В кредит от ' + rub(c.credit) + '/мес</button>') +
       '<div class="msgs"><a class="btn b b-line btn-md" href="' + esc(tgHref) + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a><a class="btn b b-line btn-md" href="' + o.max + '" target="_blank" rel="noopener">' + o.maxIco + 'MAX</a></div></div>' +
-      (sold ? '' : '<p class="fnote">' + tbd('ставка и полная стоимость кредита — уточняются') + '</p>') +
       '</div></aside>';
     var key, specs;
     if (isNew) {
       key = [['Год', c.year], ['Пробег', km], ['Комплектация', c.trim], ['Двигатель', eng], ['Топливо', c.fuel], ['Привод', c.drive]];
       specs = '<div class="blk"><h2>Характеристики</h2><dl class="specs">' + dl(key) + '</dl></div>' +
         '<div class="blk"><h2>Комплектация и заказ</h2><div class="prose">' + (c.trim ? '<p>Новый дилерский автомобиль в комплектации ' + esc(c.trim) + ', пробег 0' + NB + 'км.</p>' : '<p>Новый дилерский автомобиль, пробег 0' + NB + 'км.</p>') +
-        '<p>Есть уже собранные машины, а можно собрать автомобиль под заказ: выбрать цвет и комплектацию. На машину можно поставить дополнительное оборудование: что именно и сколько это стоит, расскажет менеджер.</p></div>' +
-        '<div class="cards mt-m"><article class="icard"><h3>Сравнение с дилером в России</h3><p>' + tbd('цена той же модели у дилеров — данные уточняются') + '</p></article><article class="icard"><h3>Русификация и гарантия</h3><p>' + tbd('что делаем с мультимедиа и какая гарантия — уточняется') + '</p></article><article class="icard"><h3>Срок доставки из Китая</h3><p>' + tbd('срок до Владивостока — уточняется') + '</p></article></div></div>';
+        '<p>Есть уже собранные машины, а можно собрать автомобиль под заказ: выбрать цвет и комплектацию. На машину можно поставить дополнительное оборудование: что именно и сколько это стоит, расскажет менеджер.</p></div></div>';
     } else {
       key = [['Год', c.year], ['Пробег', km], ['Аукционная оценка', c.grade], ['Двигатель', eng], ['Топливо', c.fuel], ['Коробка', d.trans], ['Привод', c.drive], ['Номер лота', d.lot]];
       if (!d.rest) key = key.concat([['Тип кузова', c.body], ['Номер кузова', c.bodyCode]]);

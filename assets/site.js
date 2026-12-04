@@ -98,6 +98,32 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* scrollers */
   $$('[data-scroll]').forEach(function (b) { b.addEventListener('click', function () { var s = $(b.getAttribute('data-target')); s.scrollBy({ left: b.getAttribute('data-scroll') * 380, behavior: reduce ? 'auto' : 'smooth' }); }); });
+  /* scroll indicator under a strip (sw: its Swiper): a fixed track with a fixed thumb; .sb-on hides the native scrollbar only once the indicator exists */
+  var sbar = function (strip, sw) {
+    var bar = document.createElement('div'), th = document.createElement('i'), room = 0;
+    bar.className = 'sbar'; bar.setAttribute('aria-hidden', 'true'); bar.appendChild(th);
+    strip.parentNode.insertBefore(bar, strip.nextSibling);
+    strip.classList.add('sb-on');
+    var move = function () {
+      var max = strip.scrollWidth - strip.clientWidth, p = sw ? sw.progress : max > 0 ? strip.scrollLeft / max : 0;
+      th.style.transform = 'translateX(' + Math.round(Math.max(0, Math.min(1, p)) * room) + 'px)';
+    };
+    /* the track starts under the first card and stands 20 px below the cards, whatever the strip's padding */
+    var place = function () {
+      bar.hidden = sw ? sw.isLocked : strip.scrollWidth - strip.clientWidth <= 1;
+      if (bar.hidden) return;
+      var cs = getComputedStyle(strip);
+      bar.style.marginLeft = '0';
+      bar.style.marginLeft = (strip.getBoundingClientRect().left + parseFloat(cs.paddingLeft) - bar.getBoundingClientRect().left) + 'px';
+      bar.style.marginTop = (20 - parseFloat(cs.paddingBottom)) + 'px';
+      room = bar.clientWidth - th.offsetWidth;
+      move();
+    };
+    if (sw) sw.on('progress', move).on('resize lock unlock', place);
+    else { strip.addEventListener('scroll', move, { passive: true }); addEventListener('resize', place); }
+    place();
+  };
+  $$('.scroller, .dirs').forEach(function (s) { sbar(s); });
   /* card photo scrub (mouse only; dots are hidden on touch) */
   function scrub(rootEl) {
     $$('.car-img[data-n]', rootEl).forEach(function (box) {
@@ -116,7 +142,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   function chkClamp() { $$('.rv-text.clamp').map(function (t) { var b = t.nextElementSibling; return b && b.classList.contains('rv-more') ? [b, !(t.scrollHeight > t.clientHeight + 1)] : null; }).forEach(function (r) { if (r) r[0].hidden = r[1]; }); }
   var clampRaf; chkClamp(); addEventListener('resize', function () { cancelAnimationFrame(clampRaf); clampRaf = requestAnimationFrame(chkClamp); }); addEventListener('load', chkClamp); if (document.fonts && document.fonts.ready) document.fonts.ready.then(chkClamp);
-  if (window.Swiper && $('.rv-swiper')) { new Swiper('.rv-swiper', { slidesPerView: 'auto', spaceBetween: 18, navigation: { nextEl: '.rv-next', prevEl: '.rv-prev' }, keyboard: { enabled: true }, grabCursor: true, a11y: { prevSlideMessage: 'Предыдущие отзывы', nextSlideMessage: 'Следующие отзывы', firstSlideMessage: 'Это первый отзыв', lastSlideMessage: 'Это последний отзыв', slideLabelMessage: 'Отзыв {{index}} из {{slidesLength}}' } }); }
+  if (window.Swiper && $('.rv-swiper')) { sbar($('.rv-swiper'), new Swiper('.rv-swiper', { slidesPerView: 'auto', spaceBetween: 18, navigation: { nextEl: '.rv-next', prevEl: '.rv-prev' }, keyboard: { enabled: true }, grabCursor: true, a11y: { prevSlideMessage: 'Предыдущие отзывы', nextSlideMessage: 'Следующие отзывы', firstSlideMessage: 'Это первый отзыв', lastSlideMessage: 'Это последний отзыв', slideLabelMessage: 'Отзыв {{index}} из {{slidesLength}}' } })); }
 
   /* sticky mobile bar */
   var mbar = $('#mbar');

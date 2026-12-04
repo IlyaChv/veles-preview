@@ -14,9 +14,6 @@ body{font-variant-numeric:tabular-nums}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .link{text-decoration:underline;text-underline-offset:4px;font-weight:500}
 .link:hover,.ya:hover,.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
-/* owner-data placeholder */
-.tbd{display:inline-block;border:1px dashed currentColor;border-radius:6px;padding:0 8px;font-size:13px;line-height:1.5;font-weight:500;background:rgba(255,0,0,.14);font-family:"MuseoSansCyrl",system-ui,sans-serif;letter-spacing:0;text-transform:none;vertical-align:baseline}
-.tbd-block{display:block;border:1px dashed currentColor;border-radius:12px;padding:14px 18px;background:rgba(255,0,0,.1);font-size:15px;font-weight:500}
 /* buttons on light */
 .light .b-line,.mist .b-line,.ok .b-line{color:var(--ink)!important;border-color:rgba(22,22,22,.4)!important}
 .light .b-line:hover,.mist .b-line:hover,.ok .b-line:hover{background:var(--ink)!important;color:#fff!important}
@@ -113,7 +110,7 @@ span.ya{text-decoration:none}
 .dir-more{margin-top:14px;font-size:15px}
 .dir .acts .btn.b{width:auto}
 /* phones and tablets: the three countries are one swipe row, one card and the edge of the next */
-@media(max-width:899px){.dirs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:clamp(28px,4vw,48px) calc(-1 * var(--edge)) 0;padding:4px var(--edge) 12px;scroll-padding-left:var(--edge);scrollbar-width:none}.dirs::-webkit-scrollbar{display:none}.dir{flex:0 0 min(82vw,360px);scroll-snap-align:start}}
+@media(max-width:899px){.dirs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:clamp(28px,4vw,48px) calc(-1 * var(--edge)) 0;padding:4px var(--edge) 12px;scroll-padding-left:var(--edge)}.dir{flex:0 0 min(82vw,360px);scroll-snap-align:start}}
 /* chips */
 .chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid var(--line);background:transparent;color:#fff;font-family:"Golos";font-weight:500;font-size:15px;text-decoration:none;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease);white-space:nowrap}
 .chip:hover{border-color:#fff}
@@ -249,7 +246,6 @@ textarea.inp{height:auto;min-height:130px;padding:12px 14px;resize:vertical}
 .offer p{margin-top:12px;font-size:16px;color:rgba(255,255,255,.86)}
 .offer .btn{margin-top:20px;align-self:flex-start}
 .offer .btn.b{width:auto}
-.offer .fnote{margin-top:12px;color:rgba(255,255,255,.86)}
 /* three tiles side by side: the label stands at the top of each, the rest at the bottom; a second gradient keeps the label readable over the photo */
 @media(min-width:960px){.offer small{margin-bottom:auto;padding-bottom:12px}.offer.img:after{background:linear-gradient(180deg,rgba(22,22,22,.75),rgba(22,22,22,0) 32%),linear-gradient(0deg,rgba(22,22,22,.94) 30%,rgba(22,22,22,.3))}}
 /* clients grid */
@@ -282,14 +278,10 @@ dialog .opt span{border-color:var(--line)}
 @media(min-width:560px){.quiz .grid2{grid-template-columns:1fr 1fr}}
 .quiz .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .back{background:none;border:0;color:inherit;font:inherit;font-weight:500;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0 6px}
-.fnote{font-size:13px;line-height:1.45;color:var(--dim)}
-.red .fnote{color:rgba(255,255,255,.86)}
-.light .fnote,.mist .fnote{color:var(--ink72)}
 .light .field input.input,.mist .field input.input{background:#fff;border-color:var(--ink14);color:var(--ink)}
 .light .field input.input::placeholder,.mist .field input.input::placeholder{color:rgba(22,22,22,.45)}
 .calc-link{margin-top:22px;font-size:16px}
 /* scheme v2 */
-.step p .tbd,.steps p .tbd,.fnote .tbd{margin-top:6px}
 .sch-foot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:28px var(--edge) 0}
 /* video (/reviews): the player loads on click */
 .yt-shot{border:0;padding:0;width:100%;cursor:pointer;background:var(--ink)}
@@ -317,7 +309,6 @@ footer ul{gap:2px}
 .ft-note{font-size:14px;color:var(--dim);margin-top:10px}
 .ft-msg{display:grid;gap:10px;justify-items:start}
 .legal p{max-width:78ch}
-.ft-form .fnote{margin-top:2px}
 /* sticky mobile bar */
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(22,22,22,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .2s var(--ease),visibility 0s .2s}
 .mbar.show{transform:none;visibility:visible;transition:transform .2s var(--ease)}
@@ -373,7 +364,6 @@ dialog .field input.input{height:50px}
 .pcard .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
 .pcard .acts .btn{white-space:normal;text-align:center}
 .pcard .msgs{display:flex;flex-wrap:wrap;gap:10px}
-.pcard .fnote{margin-top:12px}
 .hp-note{display:flex;gap:10px;align-items:flex-start;background:var(--mist);border-radius:12px;padding:12px 14px;font-size:15px;margin-top:16px;line-height:1.4}
 .hp-note b{font-family:"Golos";font-weight:700;white-space:nowrap}
 .brk{margin-top:16px;border-top:1px solid var(--ink14)}
@@ -566,7 +556,7 @@ footer{padding-top:var(--sec)}
 .step .guard{margin-top:0;padding-top:16px;color:#fff;font-weight:500;font-size:15px;line-height:1.45}
 .step .guard b{display:block;font-family:"Golos";font-weight:500;font-size:14px;color:var(--dim);margin:0 0 4px;padding-top:14px;border-top:1px solid var(--line)}
 /* small text (15 px and less) on Museo 500 instead of 300 */
-.fnote,.rv-foot,.stat span,.ft-note,.car-b .m,.car-b .cr,.car-b .tags,.cl-b .for,.dir dl,.dir-more,.price-note,.pdate,.hp-note,.crumbs,.consent,.legal,.specs dt,.req,.legend,.tm p,.brk .brk-inc,.toc,.ctry dt,.sortbox label{font-weight:500}
+.rv-foot,.stat span,.ft-note,.car-b .m,.car-b .cr,.car-b .tags,.cl-b .for,.dir dl,.dir-more,.price-note,.pdate,.hp-note,.crumbs,.consent,.legal,.specs dt,.req,.legend,.tm p,.brk .brk-inc,.toc,.ctry dt,.sortbox label{font-weight:500}
 /* the giveaway strip in the mobile menu */
 .panel .gv{margin:0 0 18px;min-height:44px;align-items:flex-start;padding-top:10px}
 .panel .gv:before{margin-top:7px}
